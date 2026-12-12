@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanyard supplier site</title>
+<meta name="claude:search" content="A prototype website for a US lanyard manufacturer that sells to promotional products distributors. Visitors configure a custom badge lanyard, upload a logo and see a live flat preview of the strap with its attachment, plus instant quantity pricing with wholesale and suggested retail columns. Below are company pages: Made in USA, capacity, how proofs work, free samples and a quote request form. Like a B2B product configurator or supplier storefront.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a supplier storefront for busy distributors
+   IDEA a mill spec sheet: the strap itself, drawn to true width, is the product label
+   PICTURE the live flat lanyard, logo repeated, hardware at the end, front and back
+   COLOUR white ground, black ink, cobalt #1240e0 strip and accents, pale #eef2ff zones
+   TYPE Space Grotesk for titles and figures, Inter for text
+   LAYOUT laptop: nav, title strip, preview left 60% + controls right, price table under; phone: title, preview, controls, prices */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef0f8);--mut:light-dark(#555b6e,#a3a9bd);--line:light-dark(#d9dce6,#262b3d);--zone:light-dark(#eef2ff,#121831);--co:light-dark(#1240e0,#5b7cff);--coInk:#fff;--metal1:light-dark(#f2f3f6,#cfd3dc);--metal2:light-dark(#8a909c,#6b7180)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{border-bottom:1px solid var(--line);padding-block:14px}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.logo{font:700 19px "Space Grotesk",sans-serif;margin-right:auto;display:flex;gap:8px;align-items:center}
+.logo i{width:22px;height:8px;background:var(--co);border-radius:4px;display:block}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--co)}
+.asi{font-size:13px;color:var(--mut);white-space:nowrap}
+.strip{background:var(--co);color:var(--coInk);padding-block:22px}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.strip h1{font-size:clamp(30px,4.2vw,46px);max-width:16ch}
+.strip p{margin:0;max-width:44ch;opacity:.92}
+.cfg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:sticky;top:12px;background:var(--zone);border-radius:10px;padding:16px 18px 18px}
+.fig{position:relative;height:460px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.spec{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:6px}
+.spec b{color:var(--ink);font-weight:600}
+.unit{display:flex;justify-content:space-between;align-items:end;gap:12px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;flex-wrap:wrap}
+.unit .num{font-size:44px}.unit small{display:block;color:var(--mut);font-size:14px}
+.ctl{display:grid;gap:16px}
+.f label,.f .lb{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.seg button:hover{border-color:var(--co)}
+.seg button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--co);outline-offset:2px}
+input[type=text],input[type=email],input[type=number]{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.up{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.up label.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px dashed var(--co);color:var(--co);border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;margin:0}
+.up input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--co)}
+.prices{margin-top:28px}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ph h2{font-size:26px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--mut);font-weight:600}
+tr.on td{background:var(--zone);font-weight:600}
+tbody tr{cursor:pointer}
+.btnP{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:6px;background:var(--co);color:#fff;cursor:pointer}
+.btnP:hover{filter:brightness(1.1)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.zone{background:var(--zone)}
+.big{font-size:clamp(36px,5vw,56px);color:var(--co)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;counter-reset:s}
+.steps div{border-top:3px solid var(--co);padding-top:12px}
+.steps h3{font-size:19px;margin-bottom:6px}
+.steps p,.grid3 p{margin:0;color:var(--mut)}
+h2.sec{font-size:clamp(26px,3vw,34px);margin-bottom:22px;max-width:24ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form.q .full{grid-column:1/-1}
+.ok{background:var(--zone);border-left:3px solid var(--co);padding:12px 14px;border-radius:4px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.cfg,.two{grid-template-columns:minmax(0,1fr)}.stage{position:static}.fig{height:440px}}
+@media(max-width:560px){.fig{height:540px}}
+@media(max-width:600px){nav .links{display:none}form.q{grid-template-columns:minmax(0,1fr)}th,td{padding:8px 6px;font-size:13px}.unit .num{font-size:34px}}
+</style>
+
+<nav class="band"><div class="wrap">
+  <div class="logo"><i></i>Northline Lanyards</div>
+  <span class="links" style="display:contents"><a href="#cfg">Configure</a><a href="#usa">Made in USA</a><a href="#how">How it works</a><a href="#quote">Samples &amp; quotes</a></span>
+  <span class="asi">ASI 000000 · PPAI 000000 · SAGE 00000</span>
+</div></nav>
+
+<header class="strip band" style="padding-block:22px"><div class="wrap">
+  <h1>Price a custom lanyard in 30 seconds</h1>
+  <p>Made in our US plant. Wholesale pricing for promotional products distributors, blind shipping on every order, rush in 3 business days.</p>
+</div></header>
+
+<main>
+<section class="band" id="cfg"><div class="wrap">
+ <div class="cfg">
+  <div class="stage">
+   <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Lanyard preview"></svg></div>
+   <div class="spec" id="spec"></div>
+   <div class="unit">
+    <div><small>Your price per unit at <span id="uq"></span> pcs</small><span class="num" id="up"></span></div>
+    <div style="text-align:right"><small>Order total</small><span class="num" style="font-size:24px" id="ut"></span><small id="ud"></small></div>
+   </div>
+  </div>
+  <div class="ctl">
+   <div class="f"><span class="lb">Logo or text</span>
+    <div class="up"><label class="btn" for="file">Upload logo</label><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml"><button class="seg" id="clr" type="button" style="display:none;border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px">Remove</button></div>
+    <input type="text" id="txt" value="ACME CONF 2027" maxlength="40" aria-label="Imprint text" style="margin-top:8px">
+    <p class="hint">PNG, SVG or JPG. A vector file gives the cleanest proof.</p></div>
+   <div class="f"><span class="lb">Width</span><div class="seg" id="width"></div></div>
+   <div class="f"><span class="lb">Material and print</span><div class="seg" id="mat"></div></div>
+   <div class="f"><span class="lb">Strap color</span><div class="sw" id="col"></div></div>
+   <div class="f" id="inkF"><span class="lb">Imprint color</span><div class="sw" id="ink"></div></div>
+   <div class="f"><span class="lb">Attachment</span><div class="seg" id="att"></div></div>
+   <div class="f"><span class="lb">Options</span>
+    <label class="chk"><input type="checkbox" id="brk" checked>Safety breakaway</label>
+    <label class="chk"><input type="checkbox" id="bkl">Detachable buckle</label>
+    <label class="chk"><input type="checkbox" id="both">Print both sides</label></div>
+   <div class="f"><span class="lb">Turnaround</span><div class="seg" id="turn"></div></div>
+   <div class="f"><label for="qty">Quantity</label><input type="number" id="qty" min="250" step="50" value="5000"></div>
+  </div>
+ </div>
+
+ <div class="prices">
+  <div class="ph"><h2>Price by quantity</h2><label class="chk"><input type="checkbox" id="retail" checked>Show suggested retail for your client</label></div>
+  <div class="scroll"><table><thead><tr><th>Quantity</th><th>Your price / unit</th><th id="rh">Suggested retail / unit</th><th>Order total</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px">
+   <button class="btnP" id="go" type="button">Request proof &amp; quote</button>
+   <span class="note">Sample prices for this prototype. Includes one setup and a free digital proof; nothing is produced before you approve it.</span>
+  </div>
+ </div>
+</div></section>
+
+<section class="band zone" id="usa"><div class="wrap">
+ <h2 class="sec">Made in the USA, shipped faster than any import</h2>
+ <div class="grid3">
+  <div><div class="num big">3 days</div><p>Rush production on screen-printed polyester, from proof approval to the dock.</p></div>
+  <div><div class="num big">40,000</div><p>Lanyards a day across our print, sublimation and assembly lines.</p></div>
+  <div><div class="num big">0%</div><p>Import duty or port delays. Every strap is printed and assembled in our plant.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+ <h2 class="sec">How ordering works</h2>
+ <div class="steps">
+  <div><h3>Configure and price</h3><p>Pick options above and see your price and your client's suggested retail.</p></div>
+  <div><h3>Send your art</h3><p>Upload the logo. We return a digital proof within 4 business hours.</p></div>
+  <div><h3>Approve the proof</h3><p>Production starts only after you approve. Changes before approval are free.</p></div>
+  <div><h3>Blind ship to your client</h3><p>Plain packaging and your client's address. Our name never appears.</p></div>
+ </div>
+</div></section>
+
+<section class="band zone" id="quote"><div class="wrap two">
+ <div>
+  <h2 class="sec">Free samples for distributors</h2>
+  <p>Get a pack of our six best-selling lanyards, or a printed sample with your client's logo, shipped free. Send your ASI, PPAI or SAGE number and we'll set up your distributor pricing.</p>
+  <p class="note">Questions: orders@northline.example · (555) 010-2040</p>
+ </div>
+ <div>
+  <form class="q" id="qf">
+   <div><label for="qn" class="lb" style="font-weight:600;font-size:14px">Name</label><input type="text" id="qn" required></div>
+   <div><label for="qc" style="font-weight:600;font-size:14px">Company</label><input type="text" id="qc" required></div>
+   <div><label for="qa" style="font-weight:600;font-size:14px">ASI / PPAI / SAGE no.</label><input type="text" id="qa"></div>
+   <div><label for="qe" style="font-weight:600;font-size:14px">Email</label><input type="email" id="qe" required></div>
+   <div class="full"><button class="btnP" type="submit">Request samples</button></div>
+   <div class="full ok" id="qok" hidden></div>
+  </form>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <span>Northline Lanyards · sample company for this prototype</span>
+ <span>Blind shipping · Made in USA · PromoStandards coming soon</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={w:2,m:0,c:2,i:0,a:0,t:0,logo:null,logoAR:1};
+const W=[{l:'3/8"',in:.375,p:0},{l:'5/8"',in:.625,p:.06},{l:'3/4"',in:.75,p:.1},{l:'1"',in:1,p:.18}];
+const M=[{l:'Polyester',p:.42,k:'rib'},{l:'Nylon',p:.58,k:'fine'},{l:'Satin',p:.66,k:'gloss'},{l:'Woven',p:.78,k:'weave'},{l:'Full-color dye-sub',p:.62,k:'sub'}];
+const C=[['Black','#141416'],['Navy','#1b2a52'],['Royal','#1f4fd1'],['Red','#c8102e'],['Forest','#1f6b3a'],['Orange','#ef7d00'],['Purple','#5b2a86'],['Gray','#8a8f99'],['White','#f7f7f5']];
+const I=[['White','#ffffff'],['Black','#111111'],['Gold','#d4a72c'],['Silver','#c6c9cf'],['Red','#d11a2a']];
+const A=[{l:'J-hook',p:0},{l:'Bulldog clip',p:.05},{l:'Swivel hook',p:.07},{l:'Split ring',p:.03}];
+const T=[{l:'Standard · 10 days',f:1},{l:'Rush · 3 days',f:1.22}];
+const Q=[500,1000,2500,5000,10000,20000];
+const brk=$('brk'),bkl=$('bkl'),both=$('both'),qty=$('qty'),txt=$('txt');
+const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:n<10?2:0,maximumFractionDigits:n<10?2:0});
+const tier=q=>q>=20000?.62:q>=10000?.68:q>=5000?.76:q>=2500?.86:q>=1000?1:1.18;
+function unit(q){const m=M[S.m];let p=(m.p+W[S.w].p)*tier(q)+A[S.a].p+(brk.checked?.04:0)+(bkl.checked?.09:0)+(both.checked&&m.k!=='sub'?.07:0);p*=T[S.t].f;const setup=q<2500?95/q:0;return Math.round((p+setup)*1000)/1000}
+function seg(el,arr,key,lab){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${S[key]===i}">${lab(o)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=+b.dataset.i;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd()}}
+function sw(el,arr,key){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" title="${o[0]}" aria-label="${o[0]}" aria-pressed="${S[key]===i}" style="background:${o[1]}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=+b.dataset.i;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd()}}
+seg($('width'),W,'w',o=>o.l);seg($('mat'),M,'m',o=>o.l);seg($('att'),A,'a',o=>o.l);seg($('turn'),T,'t',o=>o.l);sw($('col'),C,'c');sw($('ink'),I,'i');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function texture(k,h,col){const light=/f7f7f5|8a8f99|ef7d00/.test(col);const sh=light?'rgba(0,0,0,.09)':'rgba(255,255,255,.08)';
+ if(k==='rib')return `<pattern id="tx" width="4" height="400" patternUnits="userSpaceOnUse"><rect width="2" height="400" fill="${sh}"/></pattern>`;
+ if(k==='fine')return `<pattern id="tx" width="400" height="3" patternUnits="userSpaceOnUse"><rect width="400" height="1" fill="${sh}"/></pattern>`;
+ if(k==='weave')return `<pattern id="tx" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="${sh}"/><rect x="3" y="3" width="3" height="3" fill="${sh}"/></pattern>`;
+ if(k==='gloss')return `<linearGradient id="tx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>`;
+ return `<linearGradient id="tx" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`}
+function strap(x0,x1,y,h,label,o){o=o||{};const col=C[S.c][1],ink=I[S.i][1],m=M[S.m];let s=`<rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="${col}"/><rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="url(#tx)"/>`;
+ const ih=h*.66;let iw;
+ if(S.logo){iw=ih*S.logoAR}else{iw=Math.max(ih*2,(txt.value.length||1)*ih*.62)}
+ iw=Math.min(iw,(x1-x0)*.78);
+ const gap=Math.max(ih*1.4,24),step=iw+gap,skip=[];
+ const B1=o.brk&&brk.checked,B2=o.bkl&&bkl.checked;
+ if(B1)skip.push(x0+(x1-x0)*.3);if(B2)skip.push(x0+(x1-x0)*.72);
+ for(let x=x0+gap/2;x+iw<x1-4;x+=step){if(skip.some(k=>x<k+h*.9&&x+iw>k-h*.9))continue;
+  s+=S.logo?`<image href="${S.logo}" x="${x}" y="${y-ih/2}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid meet"/>`:`<text x="${x+iw/2}" y="${y}" fill="${m.k==='sub'?'#fff':ink}" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="${ih}" text-anchor="middle" dominant-baseline="central" textLength="${iw}" lengthAdjust="spacingAndGlyphs">${esc(txt.value||' ')}</text>`}
+ if(B1){const bx=x0+(x1-x0)*.3;s+=`<rect x="${bx-h*.7}" y="${y-h*.72}" width="${h*1.4}" height="${h*1.44}" rx="${h*.3}" fill="#22252b"/><line x1="${bx}" y1="${y-h*.55}" x2="${bx}" y2="${y+h*.55}" stroke="#55595f" stroke-width="1.5"/>`}
+ if(B2){const bx=x0+(x1-x0)*.72;s+=`<rect x="${bx-h*1.1}" y="${y-h*.8}" width="${h*2.2}" height="${h*1.6}" rx="${h*.25}" fill="#1c1e22"/><rect x="${bx-h*.2}" y="${y-h*.55}" width="${h*.4}" height="${h*1.1}" fill="#3a3e45"/>`}
+ if(label)s+=`<text x="${x0}" y="${y-h/2-10}" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${label}</text>`;return s}
+function hw(x,y,h){const r=Math.max(h,16);const g='url(#mt)';let s=`<rect x="${x-2}" y="${y-h*.62}" width="${r*.7}" height="${h*1.24}" rx="2" fill="${g}" stroke="var(--metal2)"/>`;const cx=x+r*.7;
+ if(S.a===0)s+=`<path d="M${cx} ${y} h${r*.5} a${r*.55} ${r*.55} 0 1 1 0 ${r*1.1} h-${r*.25}" fill="none" stroke="var(--metal2)" stroke-width="${r*.22}" stroke-linecap="round"/><path d="M${cx} ${y} h${r*.5} a${r*.55} ${r*.55} 0 1 1 0 ${r*1.1} h-${r*.25}" fill="none" stroke="var(--metal1)" stroke-width="${r*.09}" stroke-linecap="round"/>`;
+ if(S.a===1)s+=`<rect x="${cx}" y="${y-r*.35}" width="${r*1.3}" height="${r*.7}" rx="${r*.12}" fill="${g}" stroke="var(--metal2)"/><rect x="${cx+r*1.2}" y="${y-r*.55}" width="${r*.9}" height="${r*1.1}" rx="${r*.2}" fill="${g}" stroke="var(--metal2)"/>`;
+ if(S.a===2)s+=`<circle cx="${cx+r*.25}" cy="${y}" r="${r*.28}" fill="${g}" stroke="var(--metal2)"/><path d="M${cx+r*.5} ${y} h${r*.6} a${r*.6} ${r*.6} 0 1 1 -${r*.2} ${r*1.1}" fill="none" stroke="var(--metal2)" stroke-width="${r*.2}" stroke-linecap="round"/>`;
+ if(S.a===3)s+=`<circle cx="${cx+r*.8}" cy="${y}" r="${r*.75}" fill="none" stroke="var(--metal2)" stroke-width="${r*.2}"/><circle cx="${cx+r*.8}" cy="${y}" r="${r*.75}" fill="none" stroke="var(--metal1)" stroke-width="${r*.07}"/>`;
+ return s}
+const svg=$('svg'),fig=$('fig');
+function shade(hex,a){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*a)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+function badge(cx,top,bw){const bh=bw*1.45,col=C[S.c][1],x=cx-bw/2;return `<g><rect x="${x+4}" y="${top+6}" width="${bw}" height="${bh}" rx="8" fill="#000" opacity=".12"/><rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="8" fill="rgba(255,255,255,.55)" stroke="#b9c0cc"/><rect x="${cx-bw*.18}" y="${top+bw*.07}" width="${bw*.36}" height="${bw*.07}" rx="${bw*.035}" fill="var(--zone)" stroke="#b9c0cc"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bh-bw*.3}" rx="4" fill="#fff"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bw*.26}" rx="4" fill="${col}"/><circle cx="${cx}" cy="${top+bw*.72}" r="${bw*.17}" fill="#d5d9e1"/><rect x="${cx-bw*.28}" y="${top+bw*.98}" width="${bw*.56}" height="${bw*.07}" rx="3" fill="#3a3f4a"/><rect x="${cx-bw*.2}" y="${top+bw*1.1}" width="${bw*.4}" height="${bw*.05}" rx="3" fill="#b3b8c3"/></g>`}
+function seg2(A,B,h,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ang=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI;return `<g transform="translate(${A[0]} ${A[1]}) rotate(${ang})">${strap(0,L,0,h,'',o)}</g>`}
+function draw(){const w=fig.clientWidth,H=fig.clientHeight;if(!w)return;const wide=w>=560;
+ const bx=0,by=0,bw=wide?w*.58:w,bh=wide?H:H*.68;
+ const cx=bx+bw/2,k=Math.min(bh/12,bw/11,40),h=Math.max(8,Math.round(W[S.w].in*k));
+ const spread=Math.min(bw*.5,bh*.4),top=by+bh*.09,botY=by+bh*.5;
+ const A=[cx-spread/2,top+h],A2=[cx+spread/2,top+h],B=[cx-h*.55,botY],B2=[cx+h*.55,botY];
+ const col=C[S.c][1];
+ let s=`<defs>${texture(M[S.m].k,h,col)}<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal1)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>`;
+ const arc=`M${A[0]} ${A[1]+2} C${A[0]} ${top-h*1.2} ${A2[0]} ${top-h*1.2} ${A2[0]} ${A2[1]+2}`;
+ s+=`<path d="${arc}" fill="none" stroke="${shade(col,.72)}" stroke-width="${h}" stroke-linecap="butt"/>`;
+ if(brk.checked)s+=`<rect x="${cx-h*.75}" y="${top-h*.75-h*.62}" width="${h*1.5}" height="${h*1.25}" rx="${h*.3}" fill="#22252b"/><line x1="${cx}" y1="${top-h*1.25}" x2="${cx}" y2="${top-h*.3}" stroke="#55595f" stroke-width="1.5"/>`;
+ s+=seg2(A,B,h,{bkl:true})+seg2(B2,A2,h,{});
+ const fy=botY+h*.2;s+=`<rect x="${cx-h*.95}" y="${botY-h*.55}" width="${h*1.9}" height="${h*1.15}" rx="3" fill="url(#mt)" stroke="var(--metal2)"/>`;
+ const r=Math.max(h,16),reach=[1.15,2.05,1.35,1.55][S.a];
+ s+=`<g transform="translate(${cx} ${fy}) rotate(90)">${hw(0,0,h)}</g>`;
+ const bwB=Math.min(bw*.28,bh*.2,110);s+=badge(cx,fy+r*.7+reach*r-r*.2,bwB);
+ if(wide){s+=`<line x1="${bw+8}" y1="16" x2="${bw+8}" y2="${H-16}" stroke="var(--line)"/>`}
+ const zx=wide?bw+28:12,zw=wide?w-zx-4:w-24,zy=wide?H*.3:bh+28,hz=Math.round(W[S.w].in*Math.min(64,zw/4));
+ const two=both.checked&&M[S.m].k!=='sub';
+ s+=`<text x="${zx}" y="${zy-hz/2-34}" fill="var(--ink)" font-weight="600" font-size="14" font-family="Inter,sans-serif">Close-up</text>`;
+ s+=strap(zx,zx+zw,zy,hz,two?'Front':'Front · back plain'+(M[S.m].k==='sub'?' (sublimated through)':''),{brk:false});
+ if(two)s+=strap(zx,zx+zw,zy+hz+46,hz,'Back',{});
+ s+=`<text x="${zx}" y="${zy+(two?hz*1.5+46:hz/2)+28}" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${esc(M[S.m].l)} · ${W[S.w].l} wide · width to scale</text>`;
+ svg.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+function upd(){const sub=M[S.m].k==='sub';$('inkF').style.opacity=sub||S.logo?.45:1;
+ const q=Math.max(250,+qty.value||250),u=unit(q),r=Math.round(u/0.6*100)/100;
+ $('uq').textContent=q.toLocaleString('en-US');$('up').textContent=usd(u);$('ut').textContent=usd(u*q);$('ud').textContent='Ships '+(S.t?'in 3 business days':'in 10 business days')+' after proof';
+ $('spec').innerHTML=[['Width',W[S.w].l],['Material',M[S.m].l],['Color',C[S.c][0]],['Hardware',A[S.a].l],['Breakaway',brk.checked?'Yes':'No']].map(a=>`<span>${a[0]} <b>${a[1]}</b></span>`).join('');
+ const showR=$('retail').checked;$('rh').hidden=!showR;
+ $('tb').innerHTML=Q.map(n=>{const v=unit(n);return `<tr data-q="${n}" class="${n===q?'on':''}"><td>${n.toLocaleString('en-US')}</td><td>${usd(v)}</td>${showR?`<td>${usd(Math.round(v/0.6*100)/100)}</td>`:''}<td>${usd(v*n)}</td></tr>`}).join('');
+ draw()}
+$('tb').onclick=e=>{const tr=e.target.closest('tr');if(tr){qty.value=tr.dataset.q;upd()}};
+[brk,bkl,both,qty,txt,$('retail')].forEach(el=>el.addEventListener('input',upd));
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{S.logoAR=(im.naturalWidth||3)/(im.naturalHeight||1);S.logo=rd.result;txt.disabled=true;$('clr').style.display='inline';upd()};im.src=rd.result};rd.readAsDataURL(f)};
+$('clr').onclick=()=>{S.logo=null;txt.disabled=false;$('file').value='';$('clr').style.display='none';upd()};
+$('go').onclick=()=>{document.getElementById('quote').scrollIntoView({behavior:'smooth'});$('qn').focus({preventScroll:true})};
+$('qf').addEventListener('submit',e=>{e.preventDefault();const ok=$('qok');ok.hidden=false;ok.textContent=`Thanks, ${$('qn').value}. In the live site this request would go to the sales team with your configuration (${W[S.w].l} ${M[S.m].l}, ${Math.max(250,+qty.value).toLocaleString('en-US')} pcs). This prototype doesn't send anything.`});
+upd();
+}
+</script>
+
+</html>
