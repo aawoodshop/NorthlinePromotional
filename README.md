@@ -1,4 +1,4 @@
-# Northline Promotional
+# Northline Promotions
 
 Prototype supplier website for a US lanyard manufacturer selling to promotional products distributors.
 
