@@ -4,122 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lanyard supplier site</title>
-<meta name="claude:search" content="A prototype website for a US lanyard manufacturer that sells to promotional products distributors. Visitors configure a custom badge lanyard, upload a logo and see a live flat preview of the strap with its attachment, plus instant quantity pricing with wholesale and suggested retail columns. Below are company pages: Made in USA, capacity, how proofs work, free samples and a quote request form. Like a B2B product configurator or supplier storefront.">
+<meta name="claude:search" content="A prototype website for a US lanyard manufacturer that sells to promotional products distributors. A dark hero with printed straps leads into a configurator where visitors upload a logo, choose width, material, color and hardware, and see a live hanging lanyard with badge, a close-up and material swatches, plus instant quantity pricing with wholesale and suggested retail columns. Below are best sellers, Made in USA figures, how proofs work, free samples and a quote form. Like a B2B product configurator or supplier storefront.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a supplier storefront for busy distributors
-   IDEA a mill spec sheet: the strap itself, drawn to true width, is the product label
-   PICTURE the live flat lanyard, logo repeated, hardware at the end, front and back
-   COLOUR white ground, black ink, cobalt #1240e0 strip and accents, pale #eef2ff zones
-   TYPE Space Grotesk for titles and figures, Inter for text
-   LAYOUT laptop: nav, title strip, preview left 60% + controls right, price table under; phone: title, preview, controls, prices */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef0f8);--mut:light-dark(#555b6e,#a3a9bd);--line:light-dark(#d9dce6,#262b3d);--zone:light-dark(#eef2ff,#121831);--co:light-dark(#1240e0,#5b7cff);--coInk:#fff;--metal1:light-dark(#f2f3f6,#cfd3dc);--metal2:light-dark(#8a909c,#6b7180)}
+/* VOICE work: a supplier storefront for busy distributors, confident and industrial
+   IDEA the mill's own printed webbing: straps carry the brand, the specs and the prices
+   PICTURE hero of crossing printed straps; the live hanging lanyard in the configurator
+   COLOUR ink #0b1020 bands, white ground, cobalt #1240e0 working colour, signal red #e4002b for Made in USA
+   TYPE Space Grotesk display + Inter text
+   LAYOUT laptop: sticky nav, dark hero split title/straps, configurator stage + control card, price table, bands below; phone: title, short strap band, stage, controls */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef0f8);--mut:light-dark(#555b6e,#a3a9bd);--line:light-dark(#dfe2ea,#262b3d);--zone:light-dark(#f1f4ff,#121831);--card:light-dark(#fff,#10152a);--co:light-dark(#1240e0,#5b7cff);--red:#e4002b;--night:#0b1020;--metal1:light-dark(#f2f3f6,#cfd3dc);--metal2:light-dark(#8a909c,#6b7180)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+section,header{scroll-margin-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.06;margin:0}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav{border-bottom:1px solid var(--line);padding-block:14px}
-nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-.logo{font:700 19px "Space Grotesk",sans-serif;margin-right:auto;display:flex;gap:8px;align-items:center}
-.logo i{width:22px;height:8px;background:var(--co);border-radius:4px;display:block}
-nav a{color:var(--ink);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--co)}
-.asi{font-size:13px;color:var(--mut);white-space:nowrap}
-.strip{background:var(--co);color:var(--coInk);padding-block:22px}
-.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
-.strip h1{font-size:clamp(30px,4.2vw,46px);max-width:16ch}
-.strip p{margin:0;max-width:44ch;opacity:.92}
-.cfg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
-.stage{position:sticky;top:12px;background:var(--zone);border-radius:10px;padding:16px 18px 18px}
-.fig{position:relative;height:460px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.spec{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:6px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px);color:#fff;padding-block:12px!important;padding-top:calc(12px + env(safe-area-inset-top,0px))!important;border-bottom:1px solid #1d2440}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.logo{font:700 19px "Space Grotesk",sans-serif;margin-right:auto;display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none}
+.logo svg{flex:none}
+nav .links a{color:#c9cfe4;text-decoration:none;font-size:15px}
+nav .links a:hover{color:#fff}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.navcta{font:600 14px Inter,sans-serif;color:#fff;background:var(--co);padding:9px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.hero{background:var(--night);color:#fff;margin-top:0;padding-bottom:0!important;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,60px);max-width:13ch}
+.hero p.lead{font-size:18px;color:#c9cfe4;max-width:40ch;margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.btnP{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--co);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btnP:hover{filter:brightness(1.12)}
+.btnG{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border:1px solid #3a4366;border-radius:6px;color:#fff;display:inline-flex;align-items:center;text-decoration:none}
+.btnG:hover{border-color:#fff}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;padding-bottom:clamp(36px,5vw,64px);max-width:520px;margin:0;list-style:none;padding-left:0}
+.trust li{display:flex;gap:10px;align-items:center;font-size:15px;color:#e6e9f5}
+.trust li::before{content:"";width:18px;height:6px;border-radius:3px;background:var(--co);flex:none}
+.trust li.us::before{background:var(--red)}
+.heroart{position:relative;align-self:stretch;min-height:420px}
+.heroart svg{position:absolute;inset:0;width:100%;height:100%}
+.cfghead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.cfghead h2{font-size:clamp(28px,3.2vw,38px)}
+.cfghead p{margin:0;color:var(--mut);max-width:46ch}
+.cfg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:sticky;top:76px;background:var(--zone);border-radius:14px;padding:16px 18px 0;overflow:hidden}
+.fig{position:relative;height:470px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.spec{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.spec span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
 .spec b{color:var(--ink);font-weight:600}
-.unit{display:flex;justify-content:space-between;align-items:end;gap:12px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;flex-wrap:wrap}
-.unit .num{font-size:44px}.unit small{display:block;color:var(--mut);font-size:14px}
-.ctl{display:grid;gap:16px}
-.f label,.f .lb{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--night);color:#fff;margin:16px -18px 0;padding:16px 18px}
+.ticket .num{font-size:42px}.ticket small{display:block;color:#a9b1cc;font-size:13px}
+.ticket .tot{text-align:right}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.f{padding:14px 0;border-bottom:1px solid var(--line)}
+.f:last-child{border-bottom:0}
+.f label,.f .lb{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:8px}
+.f .lb em{font-style:normal;font-weight:500;color:var(--mut)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .seg button:hover{border-color:var(--co)}
 .seg button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.seg i{width:22px;height:10px;border-radius:2px;display:block;flex:none;background:#5d6b8f}
 .sw{display:flex;flex-wrap:wrap;gap:8px}
-.sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
 .sw button[aria-pressed=true]{outline:3px solid var(--co);outline-offset:2px}
 input[type=text],input[type=email],input[type=number]{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-input:focus,button:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .up{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .up label.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px dashed var(--co);color:var(--co);border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;margin:0}
 .up input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
-.chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.linkbtn{border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px;text-decoration:underline}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;padding:3px 0}
 .chk input{width:20px;height:20px;accent-color:var(--co)}
-.prices{margin-top:28px}
-.ph{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.ph h2{font-size:26px}
-.scroll{overflow-x:auto}
+.prices{margin-top:36px}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:28px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{text-align:right;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
 th:first-child,td:first-child{text-align:left}
-thead th{font-size:13px;color:var(--mut);font-weight:600}
-tr.on td{background:var(--zone);font-weight:600}
+thead th{font-size:13px;color:var(--mut);font-weight:600;background:var(--zone)}
+tr.on td{background:color-mix(in srgb,var(--co) 10%,transparent);font-weight:600}
+tr.on td:first-child{box-shadow:inset 3px 0 var(--co)}
 tbody tr{cursor:pointer}
-.btnP{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:6px;background:var(--co);color:#fff;cursor:pointer}
-.btnP:hover{filter:brightness(1.1)}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
-.zone{background:var(--zone)}
-.big{font-size:clamp(36px,5vw,56px);color:var(--co)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;counter-reset:s}
-.steps div{border-top:3px solid var(--co);padding-top:12px}
-.steps h3{font-size:19px;margin-bottom:6px}
-.steps p,.grid3 p{margin:0;color:var(--mut)}
-h2.sec{font-size:clamp(26px,3vw,34px);margin-bottom:22px;max-width:24ch}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
-form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-form.q .full{grid-column:1/-1}
-.ok{background:var(--zone);border-left:3px solid var(--co);padding:12px 14px;border-radius:4px}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+tbody tr:hover td{background:var(--zone)}
+.pfoot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .note{font-size:13px;color:var(--mut)}
-@media(max-width:860px){.cfg,.two{grid-template-columns:minmax(0,1fr)}.stage{position:static}.fig{height:440px}}
-@media(max-width:560px){.fig{height:540px}}
-@media(max-width:600px){nav .links{display:none}form.q{grid-template-columns:minmax(0,1fr)}th,td{padding:8px 6px;font-size:13px}.unit .num{font-size:34px}}
+h2.sec{font-size:clamp(28px,3.2vw,40px);margin-bottom:26px;max-width:22ch}
+.best{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.prod{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.prod .pic{height:120px;position:relative;background:var(--zone)}
+.prod .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.prod div.t{padding:14px 16px 16px;display:grid;gap:4px}
+.prod h3{font-size:18px}
+.prod p{margin:0;font-size:14px;color:var(--mut)}
+.prod .from{font:600 15px Inter,sans-serif;color:var(--ink);margin-top:6px}
+.prod button{margin-top:8px;justify-self:start;font:600 14px Inter,sans-serif;color:var(--co);background:none;border:0;padding:0;cursor:pointer}
+.usa{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.usa .wrap{position:relative}
+.usa h2.sec{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid #2a3255;padding-top:26px}
+.stats .num{font-size:clamp(40px,5.4vw,64px)}
+.stats .num span{color:var(--red)}
+.stats p{color:#c0c7de;margin:8px 0 0;max-width:30ch}
+.usa .flagstrap{position:absolute;right:-40px;top:-30px;width:420px;height:140px;transform:rotate(-8deg);opacity:.9}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s;position:relative}
+.steps>div{counter-increment:s;position:relative;padding-top:58px}
+.steps>div::before{content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--co);color:#fff;font:700 18px "Space Grotesk",sans-serif;display:grid;place-items:center;z-index:1}
+.steps>div::after{content:"";position:absolute;top:20px;left:42px;right:-24px;height:2px;background:var(--line)}
+.steps>div:last-child::after{display:none}
+.steps h3{font-size:19px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut)}
+.zone{background:var(--zone)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.two p{max-width:46ch}
+.pack{display:flex;gap:6px;margin:22px 0}
+.pack i{flex:1;height:64px;border-radius:4px;display:block}
+form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+form.q .full{grid-column:1/-1}
+form.q label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.ok{background:var(--zone);border-left:3px solid var(--co);padding:12px 14px;border-radius:4px}
+footer{background:var(--night);color:#a9b1cc;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font:600 14px Inter,sans-serif;margin:0 0 10px}
+footer a{color:#c9cfe4;text-decoration:none;display:block;padding:2px 0}
+footer .logo{margin-bottom:10px}
+footer .legal{grid-column:1/-1;border-top:1px solid #1d2440;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:980px){.best{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.cfg,.two,.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static}.fig{height:450px}.heroart{min-height:180px;margin:0 calc(-1*max(5vw,16px))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>div::after{display:none}.trust{padding-bottom:8px}}
+@media(max-width:600px){nav .links{display:none}.trust{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}form.q{grid-template-columns:minmax(0,1fr)}th,td{padding:9px 8px;font-size:13px}.ticket .num{font-size:34px}.fig{height:540px}.best{grid-template-columns:minmax(0,1fr)}.usa .flagstrap{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
 <nav class="band"><div class="wrap">
-  <div class="logo"><i></i>Northline Lanyards</div>
-  <span class="links" style="display:contents"><a href="#cfg">Configure</a><a href="#usa">Made in USA</a><a href="#how">How it works</a><a href="#quote">Samples &amp; quotes</a></span>
-  <span class="asi">ASI 000000 · PPAI 000000 · SAGE 00000</span>
+  <a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="#e4002b"/></svg>Northline Lanyards</a>
+  <span class="links"><a href="#cfg">Configure</a><a href="#best">Best sellers</a><a href="#usa">Made in USA</a><a href="#how">How it works</a></span>
+  <a class="navcta" href="#quote">Free samples</a>
 </div></nav>
 
-<header class="strip band" style="padding-block:22px"><div class="wrap">
-  <h1>Price a custom lanyard in 30 seconds</h1>
-  <p>Made in our US plant. Wholesale pricing for promotional products distributors, blind shipping on every order, rush in 3 business days.</p>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Custom lanyards, made in the USA for distributors</h1>
+    <p class="lead">Price any lanyard in 30 seconds, get a proof in 4 hours and ship blind to your client in as little as 3 business days.</p>
+    <div class="ctas"><a class="btnP" href="#cfg">Configure and price</a><a class="btnG" href="#quote">Request free samples</a></div>
+    <ul class="trust"><li class="us">Printed and assembled in the USA</li><li>Rush in 3 business days</li><li>Blind shipping on every order</li><li>Free digital proof on every order</li></ul>
+  </div>
+  <div class="heroart" aria-hidden="true"><svg id="heroSvg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice"></svg></div>
 </div></header>
 
 <main>
 <section class="band" id="cfg"><div class="wrap">
+ <div class="cfghead"><h2>Build your lanyard</h2><p>Change any option and the preview and prices update. ASI 000000 · PPAI 000000 · SAGE 00000</p></div>
  <div class="cfg">
   <div class="stage">
    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Lanyard preview"></svg></div>
    <div class="spec" id="spec"></div>
-   <div class="unit">
+   <div class="ticket">
     <div><small>Your price per unit at <span id="uq"></span> pcs</small><span class="num" id="up"></span></div>
-    <div style="text-align:right"><small>Order total</small><span class="num" style="font-size:24px" id="ut"></span><small id="ud"></small></div>
+    <div class="tot"><small>Order total</small><span class="num" style="font-size:24px" id="ut"></span><small id="ud"></small></div>
    </div>
   </div>
   <div class="ctl">
    <div class="f"><span class="lb">Logo or text</span>
-    <div class="up"><label class="btn" for="file">Upload logo</label><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml"><button class="seg" id="clr" type="button" style="display:none;border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px">Remove</button></div>
-    <input type="text" id="txt" value="ACME CONF 2027" maxlength="40" aria-label="Imprint text" style="margin-top:8px">
+    <div class="up"><label class="btn" for="file">Upload logo</label><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml"><button class="linkbtn" id="clr" type="button" hidden>Remove logo</button></div>
+    <input type="text" id="txt" value="ACME CONF 2027" maxlength="40" aria-label="Imprint text" style="margin-top:10px">
     <p class="hint">PNG, SVG or JPG. A vector file gives the cleanest proof.</p></div>
-   <div class="f"><span class="lb">Width</span><div class="seg" id="width"></div></div>
+   <div class="f"><span class="lb">Width <em id="wv"></em></span><div class="seg" id="width"></div></div>
    <div class="f"><span class="lb">Material and print</span><div class="seg" id="mat"></div></div>
-   <div class="f"><span class="lb">Strap color</span><div class="sw" id="col"></div></div>
-   <div class="f" id="inkF"><span class="lb">Imprint color</span><div class="sw" id="ink"></div></div>
+   <div class="f"><span class="lb">Strap color <em id="cv"></em></span><div class="sw" id="col"></div></div>
+   <div class="f" id="inkF"><span class="lb">Imprint color <em id="iv"></em></span><div class="sw" id="ink"></div></div>
    <div class="f"><span class="lb">Attachment</span><div class="seg" id="att"></div></div>
    <div class="f"><span class="lb">Options</span>
     <label class="chk"><input type="checkbox" id="brk" checked>Safety breakaway</label>
@@ -133,19 +192,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
  <div class="prices">
   <div class="ph"><h2>Price by quantity</h2><label class="chk"><input type="checkbox" id="retail" checked>Show suggested retail for your client</label></div>
   <div class="scroll"><table><thead><tr><th>Quantity</th><th>Your price / unit</th><th id="rh">Suggested retail / unit</th><th>Order total</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px">
+  <div class="pfoot">
    <button class="btnP" id="go" type="button">Request proof &amp; quote</button>
    <span class="note">Sample prices for this prototype. Includes one setup and a free digital proof; nothing is produced before you approve it.</span>
   </div>
  </div>
 </div></section>
 
-<section class="band zone" id="usa"><div class="wrap">
+<section class="band zone" id="best"><div class="wrap">
+ <h2 class="sec">Best sellers</h2>
+ <div class="best" id="bestGrid"></div>
+</div></section>
+
+<section class="band usa" id="usa"><svg class="flagstrap" viewBox="0 0 420 140" aria-hidden="true"><rect x="0" y="40" width="420" height="40" fill="#e4002b"/><rect x="0" y="40" width="420" height="40" fill="url(#st)" opacity=".25"/><text x="20" y="67" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" letter-spacing="2">MADE IN USA · MADE IN USA · MADE IN USA</text><rect x="0" y="86" width="420" height="22" fill="#1240e0"/><defs><pattern id="st" width="4" height="40" patternUnits="userSpaceOnUse"><rect width="2" height="40" fill="#fff"/></pattern></defs></svg><div class="wrap">
  <h2 class="sec">Made in the USA, shipped faster than any import</h2>
- <div class="grid3">
-  <div><div class="num big">3 days</div><p>Rush production on screen-printed polyester, from proof approval to the dock.</p></div>
-  <div><div class="num big">40,000</div><p>Lanyards a day across our print, sublimation and assembly lines.</p></div>
-  <div><div class="num big">0%</div><p>Import duty or port delays. Every strap is printed and assembled in our plant.</p></div>
+ <div class="stats">
+  <div><div class="num">3<span>.</span> days</div><p>Rush production on screen-printed polyester, from proof approval to the dock.</p></div>
+  <div><div class="num">40,000</div><p>Lanyards a day across our print, sublimation and assembly lines.</p></div>
+  <div><div class="num">0%</div><p>Import duty or port delays. Every strap is printed and assembled in our plant.</p></div>
  </div>
 </div></section>
 
@@ -163,24 +227,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
  <div>
   <h2 class="sec">Free samples for distributors</h2>
   <p>Get a pack of our six best-selling lanyards, or a printed sample with your client's logo, shipped free. Send your ASI, PPAI or SAGE number and we'll set up your distributor pricing.</p>
+  <div class="pack" aria-hidden="true"><i style="background:#141416"></i><i style="background:#1f4fd1"></i><i style="background:#c8102e"></i><i style="background:#1f6b3a"></i><i style="background:#ef7d00"></i><i style="background:#5b2a86"></i></div>
   <p class="note">Questions: orders@northline.example · (555) 010-2040</p>
  </div>
- <div>
-  <form class="q" id="qf">
-   <div><label for="qn" class="lb" style="font-weight:600;font-size:14px">Name</label><input type="text" id="qn" required></div>
-   <div><label for="qc" style="font-weight:600;font-size:14px">Company</label><input type="text" id="qc" required></div>
-   <div><label for="qa" style="font-weight:600;font-size:14px">ASI / PPAI / SAGE no.</label><input type="text" id="qa"></div>
-   <div><label for="qe" style="font-weight:600;font-size:14px">Email</label><input type="email" id="qe" required></div>
-   <div class="full"><button class="btnP" type="submit">Request samples</button></div>
-   <div class="full ok" id="qok" hidden></div>
-  </form>
- </div>
+ <form class="q" id="qf">
+  <div><label for="qn">Name</label><input type="text" id="qn" required></div>
+  <div><label for="qc">Company</label><input type="text" id="qc" required></div>
+  <div><label for="qa">ASI / PPAI / SAGE no.</label><input type="text" id="qa"></div>
+  <div><label for="qe">Email</label><input type="email" id="qe" required></div>
+  <div class="full"><button class="btnP" type="submit">Request samples</button></div>
+  <div class="full ok" id="qok" hidden></div>
+ </form>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap">
- <span>Northline Lanyards · sample company for this prototype</span>
- <span>Blind shipping · Made in USA · PromoStandards coming soon</span>
+ <div><a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="#e4002b"/></svg>Northline Lanyards</a><p style="margin:0;max-width:34ch">Custom lanyards printed and assembled in the USA, sold only through promotional products distributors.</p></div>
+ <div><h4>Products</h4><a href="#cfg">Configurator</a><a href="#best">Best sellers</a><a href="#quote">Samples</a></div>
+ <div><h4>Company</h4><a href="#usa">Made in USA</a><a href="#how">How it works</a><a href="#quote">Contact</a></div>
+ <div><h4>Industry</h4><span>ASI 000000</span><br><span>PPAI 000000</span><br><span>SAGE 00000</span></div>
+ <div class="legal"><span>Sample company and figures for this prototype</span><span>Blind shipping · PromoStandards coming soon</span></div>
 </div></footer>
 
 <script>
@@ -188,7 +254,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 const $=id=>document.getElementById(id);
 const S={w:2,m:0,c:2,i:0,a:0,t:0,logo:null,logoAR:1};
 const W=[{l:'3/8"',in:.375,p:0},{l:'5/8"',in:.625,p:.06},{l:'3/4"',in:.75,p:.1},{l:'1"',in:1,p:.18}];
-const M=[{l:'Polyester',p:.42,k:'rib'},{l:'Nylon',p:.58,k:'fine'},{l:'Satin',p:.66,k:'gloss'},{l:'Woven',p:.78,k:'weave'},{l:'Full-color dye-sub',p:.62,k:'sub'}];
+const M=[{l:'Polyester',p:.42,k:'rib',sw:'repeating-linear-gradient(90deg,#5d6b8f 0 2px,#7684a8 2px 4px)'},{l:'Nylon',p:.58,k:'fine',sw:'repeating-linear-gradient(0deg,#5d6b8f 0 1px,#7684a8 1px 3px)'},{l:'Satin',p:.66,k:'gloss',sw:'linear-gradient(#9aa6c6,#5d6b8f 55%,#46526f)'},{l:'Woven',p:.78,k:'weave',sw:'repeating-conic-gradient(#5d6b8f 0 25%,#7684a8 0 50%) 0 0/6px 6px'},{l:'Full-color dye-sub',p:.62,k:'sub',sw:'linear-gradient(90deg,#e4002b,#ef7d00,#1f6b3a,#1f4fd1,#5b2a86)'}];
 const C=[['Black','#141416'],['Navy','#1b2a52'],['Royal','#1f4fd1'],['Red','#c8102e'],['Forest','#1f6b3a'],['Orange','#ef7d00'],['Purple','#5b2a86'],['Gray','#8a8f99'],['White','#f7f7f5']];
 const I=[['White','#ffffff'],['Black','#111111'],['Gold','#d4a72c'],['Silver','#c6c9cf'],['Red','#d11a2a']];
 const A=[{l:'J-hook',p:0},{l:'Bulldog clip',p:.05},{l:'Swivel hook',p:.07},{l:'Split ring',p:.03}];
@@ -197,18 +263,22 @@ const Q=[500,1000,2500,5000,10000,20000];
 const brk=$('brk'),bkl=$('bkl'),both=$('both'),qty=$('qty'),txt=$('txt');
 const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:n<10?2:0,maximumFractionDigits:n<10?2:0});
 const tier=q=>q>=20000?.62:q>=10000?.68:q>=5000?.76:q>=2500?.86:q>=1000?1:1.18;
-function unit(q){const m=M[S.m];let p=(m.p+W[S.w].p)*tier(q)+A[S.a].p+(brk.checked?.04:0)+(bkl.checked?.09:0)+(both.checked&&m.k!=='sub'?.07:0);p*=T[S.t].f;const setup=q<2500?95/q:0;return Math.round((p+setup)*1000)/1000}
-function seg(el,arr,key,lab){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${S[key]===i}">${lab(o)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=+b.dataset.i;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd()}}
-function sw(el,arr,key){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" title="${o[0]}" aria-label="${o[0]}" aria-pressed="${S[key]===i}" style="background:${o[1]}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=+b.dataset.i;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd()}}
-seg($('width'),W,'w',o=>o.l);seg($('mat'),M,'m',o=>o.l);seg($('att'),A,'a',o=>o.l);seg($('turn'),T,'t',o=>o.l);sw($('col'),C,'c');sw($('ink'),I,'i');
+function price(q,m,w,a,b1,b2,two,t){let p=(M[m].p+W[w].p)*tier(q)+A[a].p+(b1?.04:0)+(b2?.09:0)+(two&&M[m].k!=='sub'?.07:0);p*=T[t].f;const setup=q<2500?95/q:0;return Math.round((p+setup)*1000)/1000}
+const unit=q=>price(q,S.m,S.w,S.a,brk.checked,bkl.checked,both.checked,S.t);
+function seg(el,arr,key,lab){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${S[key]===i}">${lab(o)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setK(key,+b.dataset.i)}}
+function sw(el,arr,key){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" title="${o[0]}" aria-label="${o[0]}" aria-pressed="${S[key]===i}" style="background:${o[1]}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setK(key,+b.dataset.i)}}
+const groups={w:'width',m:'mat',a:'att',t:'turn',c:'col',i:'ink'};
+function setK(key,v){S[key]=v;[...$(groups[key]).children].forEach((x,i)=>x.setAttribute('aria-pressed',i===v));upd()}
+seg($('width'),W,'w',o=>o.l);seg($('mat'),M,'m',o=>`<i style="background:${o.sw}"></i>${o.l}`);seg($('att'),A,'a',o=>o.l);seg($('turn'),T,'t',o=>o.l);sw($('col'),C,'c');sw($('ink'),I,'i');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function texture(k,h,col){const light=/f7f7f5|8a8f99|ef7d00/.test(col);const sh=light?'rgba(0,0,0,.09)':'rgba(255,255,255,.08)';
- if(k==='rib')return `<pattern id="tx" width="4" height="400" patternUnits="userSpaceOnUse"><rect width="2" height="400" fill="${sh}"/></pattern>`;
- if(k==='fine')return `<pattern id="tx" width="400" height="3" patternUnits="userSpaceOnUse"><rect width="400" height="1" fill="${sh}"/></pattern>`;
- if(k==='weave')return `<pattern id="tx" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="${sh}"/><rect x="3" y="3" width="3" height="3" fill="${sh}"/></pattern>`;
- if(k==='gloss')return `<linearGradient id="tx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>`;
- return `<linearGradient id="tx" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`}
-function strap(x0,x1,y,h,label,o){o=o||{};const col=C[S.c][1],ink=I[S.i][1],m=M[S.m];let s=`<rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="${col}"/><rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="url(#tx)"/>`;
+function texture(id,k,col){const light=/f7f7f5|8a8f99|ef7d00/.test(col);const sh=light?'rgba(0,0,0,.09)':'rgba(255,255,255,.08)';
+ if(k==='rib')return `<pattern id="${id}" width="4" height="400" patternUnits="userSpaceOnUse"><rect width="2" height="400" fill="${sh}"/></pattern>`;
+ if(k==='fine')return `<pattern id="${id}" width="400" height="3" patternUnits="userSpaceOnUse"><rect width="400" height="1" fill="${sh}"/></pattern>`;
+ if(k==='weave')return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="${sh}"/><rect x="3" y="3" width="3" height="3" fill="${sh}"/></pattern>`;
+ if(k==='gloss')return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>`;
+ return `<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`}
+function strap(x0,x1,y,h,label,o){o=o||{};const col=o.col||C[S.c][1],ink=I[S.i][1],m=M[o.m??S.m];let s=`<rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="${col}"/><rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="url(#${o.tx||'tx'})"/>`;
+ if(o.plain){if(label)s+=`<text x="${x0}" y="${y-h/2-8}" fill="var(--mut)" font-size="12" font-family="Inter,sans-serif">${label}</text>`;return s}
  const ih=h*.66;let iw;
  if(S.logo){iw=ih*S.logoAR}else{iw=Math.max(ih*2,(txt.value.length||1)*ih*.62)}
  iw=Math.min(iw,(x1-x0)*.78);
@@ -231,12 +301,12 @@ function shade(hex,a){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min
 function badge(cx,top,bw){const bh=bw*1.45,col=C[S.c][1],x=cx-bw/2;return `<g><rect x="${x+4}" y="${top+6}" width="${bw}" height="${bh}" rx="8" fill="#000" opacity=".12"/><rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="8" fill="rgba(255,255,255,.55)" stroke="#b9c0cc"/><rect x="${cx-bw*.18}" y="${top+bw*.07}" width="${bw*.36}" height="${bw*.07}" rx="${bw*.035}" fill="var(--zone)" stroke="#b9c0cc"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bh-bw*.3}" rx="4" fill="#fff"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bw*.26}" rx="4" fill="${col}"/><circle cx="${cx}" cy="${top+bw*.72}" r="${bw*.17}" fill="#d5d9e1"/><rect x="${cx-bw*.28}" y="${top+bw*.98}" width="${bw*.56}" height="${bw*.07}" rx="3" fill="#3a3f4a"/><rect x="${cx-bw*.2}" y="${top+bw*1.1}" width="${bw*.4}" height="${bw*.05}" rx="3" fill="#b3b8c3"/></g>`}
 function seg2(A,B,h,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ang=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI;return `<g transform="translate(${A[0]} ${A[1]}) rotate(${ang})">${strap(0,L,0,h,'',o)}</g>`}
 function draw(){const w=fig.clientWidth,H=fig.clientHeight;if(!w)return;const wide=w>=560;
- const bx=0,by=0,bw=wide?w*.58:w,bh=wide?H:H*.68;
- const cx=bx+bw/2,k=Math.min(bh/12,bw/11,40),h=Math.max(8,Math.round(W[S.w].in*k));
- const spread=Math.min(bw*.5,bh*.4),top=by+bh*.09,botY=by+bh*.5;
+ const bw=wide?w*.56:w,bh=wide?H:H*.6;
+ const cx=bw/2,k=Math.min(bh/12,bw/11,40),h=Math.max(8,Math.round(W[S.w].in*k));
+ const spread=Math.min(bw*.5,bh*.4),top=bh*.09,botY=bh*.5;
  const A=[cx-spread/2,top+h],A2=[cx+spread/2,top+h],B=[cx-h*.55,botY],B2=[cx+h*.55,botY];
  const col=C[S.c][1];
- let s=`<defs>${texture(M[S.m].k,h,col)}<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal1)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>`;
+ let s=`<defs>${texture('tx',M[S.m].k,col)}${M.map((m,i)=>texture('tx'+i,m.k,'#5d6b8f')).join('')}<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal1)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>`;
  const arc=`M${A[0]} ${A[1]+2} C${A[0]} ${top-h*1.2} ${A2[0]} ${top-h*1.2} ${A2[0]} ${A2[1]+2}`;
  s+=`<path d="${arc}" fill="none" stroke="${shade(col,.72)}" stroke-width="${h}" stroke-linecap="butt"/>`;
  if(brk.checked)s+=`<rect x="${cx-h*.75}" y="${top-h*.75-h*.62}" width="${h*1.5}" height="${h*1.25}" rx="${h*.3}" fill="#22252b"/><line x1="${cx}" y1="${top-h*1.25}" x2="${cx}" y2="${top-h*.3}" stroke="#55595f" stroke-width="1.5"/>`;
@@ -245,17 +315,36 @@ function draw(){const w=fig.clientWidth,H=fig.clientHeight;if(!w)return;const wi
  const r=Math.max(h,16),reach=[1.15,2.05,1.35,1.55][S.a];
  s+=`<g transform="translate(${cx} ${fy}) rotate(90)">${hw(0,0,h)}</g>`;
  const bwB=Math.min(bw*.28,bh*.2,110);s+=badge(cx,fy+r*.7+reach*r-r*.2,bwB);
- if(wide){s+=`<line x1="${bw+8}" y1="16" x2="${bw+8}" y2="${H-16}" stroke="var(--line)"/>`}
- const zx=wide?bw+28:12,zw=wide?w-zx-4:w-24,zy=wide?H*.3:bh+28,hz=Math.round(W[S.w].in*Math.min(64,zw/4));
- const two=both.checked&&M[S.m].k!=='sub';
- s+=`<text x="${zx}" y="${zy-hz/2-34}" fill="var(--ink)" font-weight="600" font-size="14" font-family="Inter,sans-serif">Close-up</text>`;
- s+=strap(zx,zx+zw,zy,hz,two?'Front':'Front · back plain'+(M[S.m].k==='sub'?' (sublimated through)':''),{brk:false});
- if(two)s+=strap(zx,zx+zw,zy+hz+46,hz,'Back',{});
- s+=`<text x="${zx}" y="${zy+(two?hz*1.5+46:hz/2)+28}" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${esc(M[S.m].l)} · ${W[S.w].l} wide · width to scale</text>`;
+ if(wide)s+=`<line x1="${bw+8}" y1="16" x2="${bw+8}" y2="${H-16}" stroke="var(--line)"/>`;
+ const zx=wide?bw+28:12,zw=wide?w-zx-4:w-24,hz=Math.round(W[S.w].in*Math.min(60,zw/4.2));
+ const two=both.checked&&M[S.m].k!=='sub';let zy=wide?48+hz/2:bh+40;
+ s+=`<text x="${zx}" y="${zy-hz/2-30}" fill="var(--ink)" font-weight="600" font-size="14" font-family="Inter,sans-serif">Close-up</text>`;
+ s+=strap(zx,zx+zw,zy,hz,two?'Front':'Front · back plain'+(M[S.m].k==='sub'?' (sublimated through)':''),{});
+ if(two){zy+=hz+40;s+=strap(zx,zx+zw,zy,hz,'Back',{})}
+ s+=`<text x="${zx}" y="${zy+hz/2+22}" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${esc(M[S.m].l)} · ${W[S.w].l} wide · to scale</text>`;
+ let my=wide?Math.max(zy+hz/2+74,H*.5):zy+hz/2+66;
+ if(my+M.length*34<H){s+=`<text x="${zx}" y="${my}" fill="var(--ink)" font-weight="600" font-size="14" font-family="Inter,sans-serif">Materials</text>`;my+=22;
+  M.forEach((m,i)=>{const yy=my+i*34,on=i===S.m;s+=`<g data-m="${i}" style="cursor:pointer"><rect x="${zx-6}" y="${yy-4}" width="${zw+6}" height="30" rx="6" fill="${on?'var(--card)':'transparent'}" stroke="${on?'var(--co)':'transparent'}"/>${m.k==='sub'?`<rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="url(#rb)"/>`:`<rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="#5d6b8f"/><rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="url(#tx${i})"/>`}<text x="${zx+76}" y="${yy+15}" fill="var(--ink)" font-size="13" font-family="Inter,sans-serif" font-weight="${on?600:400}">${m.l}</text><text x="${zx+zw-6}" y="${yy+15}" text-anchor="end" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${usd(price(5000,i,S.w,S.a,false,false,false,0))}</text></g>`});
+  s+=`<defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#e4002b"/><stop offset=".3" stop-color="#ef7d00"/><stop offset=".55" stop-color="#1f6b3a"/><stop offset=".8" stop-color="#1f4fd1"/><stop offset="1" stop-color="#5b2a86"/></linearGradient></defs>`;
+  s+=`<text x="${zx}" y="${my+M.length*34+8}" fill="var(--mut)" font-size="12" font-family="Inter,sans-serif">Base price at 5,000 pcs, before options</text>`}
  svg.innerHTML=s}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-m]');if(g)setK('m',+g.dataset.m)});
 const ro=new ResizeObserver(draw);ro.observe(fig);
+function heroArt(){const hs=$('heroSvg');const rows=[['#1f4fd1','MADE IN USA'],['#e4002b','NORTHLINE'],['#f7f7f5','ACME CONF 2027'],['#1f6b3a','RUSH 3 DAYS'],['#ef7d00','BLIND SHIP'],['#5b2a86','NORTHLINE']];
+ let s=`<defs><pattern id="hr" width="4" height="60" patternUnits="userSpaceOnUse"><rect width="2" height="60" fill="rgba(255,255,255,.08)"/></pattern></defs>`;
+ rows.forEach((r,i)=>{const y=40+i*74,ang=i%2?-14:-24,dark=r[0]==='#f7f7f5';const label=(r[1]+'   ·   ').repeat(8);
+  s+=`<g transform="rotate(${ang} 320 ${y})"><rect x="-200" y="${y-24}" width="1100" height="48" fill="${r[0]}"/><rect x="-200" y="${y-24}" width="1100" height="48" fill="url(#hr)"/><text x="-180" y="${y+8}" fill="${dark?'#0b1020':'#fff'}" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">${label}</text></g>`});
+ hs.innerHTML=s}
+heroArt();
+function bestSellers(){const items=[{n:'Economy polyester',d:'3/4" screen printed, J-hook',m:0,w:2,a:0,c:'#1f4fd1'},{n:'Full-color dye-sub',d:'3/4" edge to edge color, swivel hook',m:4,w:2,a:2,c:null},{n:'Premium woven',d:'5/8" woven-in logo, bulldog clip',m:3,w:1,a:1,c:'#141416'},{n:'Glossy satin',d:'1" satin over polyester, split ring',m:2,w:3,a:3,c:'#c8102e'}];
+ $('bestGrid').innerHTML=items.map((it,i)=>{const h=Math.round(W[it.w].in*40);const fill=it.c?`<rect x="0" y="${60-h/2}" width="400" height="${h}" fill="${it.c}"/><rect x="0" y="${60-h/2}" width="400" height="${h}" fill="url(#b${i})"/>`:`<rect x="0" y="${60-h/2}" width="400" height="${h}" fill="url(#b${i})"/>`;
+  const def=it.c?texture('b'+i,M[it.m].k,it.c):`<linearGradient id="b${i}" x1="0" x2="1"><stop offset="0" stop-color="#e4002b"/><stop offset=".3" stop-color="#ef7d00"/><stop offset=".55" stop-color="#1f6b3a"/><stop offset=".8" stop-color="#1f4fd1"/><stop offset="1" stop-color="#5b2a86"/></linearGradient>`;
+  return `<article class="prod"><div class="pic"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${def}</defs><g transform="rotate(-8 200 60)">${fill}<text x="200" y="${60}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${h*.6}" letter-spacing="1">YOUR LOGO · YOUR LOGO · YOUR LOGO</text></g></svg></div><div class="t"><h3>${it.n}</h3><p>${it.d}</p><span class="from">From ${usd(price(20000,it.m,it.w,it.a,false,false,false,0))} at 20,000 pcs</span><button type="button" data-b="${i}">Configure this →</button></div></article>`}).join('');
+ $('bestGrid').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const it=items[+b.dataset.b];setK('m',it.m);setK('w',it.w);setK('a',it.a);if(it.c){const ci=C.findIndex(c=>c[1]===it.c);if(ci>=0)setK('c',ci)}document.getElementById('cfg').scrollIntoView()}}
+bestSellers();
 function upd(){const sub=M[S.m].k==='sub';$('inkF').style.opacity=sub||S.logo?.45:1;
- const q=Math.max(250,+qty.value||250),u=unit(q),r=Math.round(u/0.6*100)/100;
+ $('wv').textContent=W[S.w].l;$('cv').textContent=C[S.c][0];$('iv').textContent=I[S.i][0];
+ const q=Math.max(250,+qty.value||250),u=unit(q);
  $('uq').textContent=q.toLocaleString('en-US');$('up').textContent=usd(u);$('ut').textContent=usd(u*q);$('ud').textContent='Ships '+(S.t?'in 3 business days':'in 10 business days')+' after proof';
  $('spec').innerHTML=[['Width',W[S.w].l],['Material',M[S.m].l],['Color',C[S.c][0]],['Hardware',A[S.a].l],['Breakaway',brk.checked?'Yes':'No']].map(a=>`<span>${a[0]} <b>${a[1]}</b></span>`).join('');
  const showR=$('retail').checked;$('rh').hidden=!showR;
@@ -263,9 +352,9 @@ function upd(){const sub=M[S.m].k==='sub';$('inkF').style.opacity=sub||S.logo?.4
  draw()}
 $('tb').onclick=e=>{const tr=e.target.closest('tr');if(tr){qty.value=tr.dataset.q;upd()}};
 [brk,bkl,both,qty,txt,$('retail')].forEach(el=>el.addEventListener('input',upd));
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{S.logoAR=(im.naturalWidth||3)/(im.naturalHeight||1);S.logo=rd.result;txt.disabled=true;$('clr').style.display='inline';upd()};im.src=rd.result};rd.readAsDataURL(f)};
-$('clr').onclick=()=>{S.logo=null;txt.disabled=false;$('file').value='';$('clr').style.display='none';upd()};
-$('go').onclick=()=>{document.getElementById('quote').scrollIntoView({behavior:'smooth'});$('qn').focus({preventScroll:true})};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{S.logoAR=(im.naturalWidth||3)/(im.naturalHeight||1);S.logo=rd.result;txt.disabled=true;$('clr').hidden=false;upd()};im.src=rd.result};rd.readAsDataURL(f)};
+$('clr').onclick=()=>{S.logo=null;txt.disabled=false;$('file').value='';$('clr').hidden=true;upd()};
+$('go').onclick=()=>{document.getElementById('quote').scrollIntoView();$('qn').focus({preventScroll:true})};
 $('qf').addEventListener('submit',e=>{e.preventDefault();const ok=$('qok');ok.hidden=false;ok.textContent=`Thanks, ${$('qn').value}. In the live site this request would go to the sales team with your configuration (${W[S.w].l} ${M[S.m].l}, ${Math.max(250,+qty.value).toLocaleString('en-US')} pcs). This prototype doesn't send anything.`});
 upd();
 }
