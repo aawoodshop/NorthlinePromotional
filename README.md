@@ -24,3 +24,11 @@ On Vercel, `middleware.js` asks for a username and password before showing `admi
 Then redeploy (Deployments > ... > Redeploy). Until both are set, the admin page shows a "not set up" message. Saving changes straight to the live site (without replacing config.json on GitHub) still needs a backend such as Supabase.
 
 Company name, ASI number, contact details and prices are placeholders.
+
+## Live chat
+
+- `chat.js`: the chat bubble on the site. Visitors write their name, email and message; the conversation is stored in Supabase with the lanyard they were configuring.
+- `inbox.html` + `api/inbox.js`: your inbox, protected by the admin login. Reply to visitors in real time, close and reopen conversations, and turn on desktop alerts.
+- `supabase/chat.sql`: the tables and functions (already run on the Supabase project).
+
+Vercel needs one more environment variable for the inbox: `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret keys).

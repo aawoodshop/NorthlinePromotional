@@ -378,8 +378,10 @@ $('clr').onclick=()=>{S.logo=null;txt.disabled=false;$('file').value='';$('clr')
 $('go').onclick=()=>{$('quote').scrollIntoView();$('qn').focus({preventScroll:true})};
 $('qf').addEventListener('submit',e=>{e.preventDefault();const ok=$('qok');ok.hidden=false;ok.textContent=`Thanks, ${$('qn').value}. In the live site this request would go to the sales team with your configuration (${W[S.w]?.label} ${M[S.m].name}, ${n(qty.value).toLocaleString('en-US')} pcs). This prototype doesn't send anything.`});
 $('dropDraft').onclick=async()=>{$('draft').hidden=true;try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)init(await r.json())}catch(e){}};
+window.olChatContext=()=>CFG?{material:M[S.m].name,width:W[S.w]?.label,color:C[S.c][0],imprint:I[S.i][0],hardware:A[S.a]?.name,breakaway:brk.checked,buckle:bkl.checked,bothSides:both.checked,turnaround:T[S.t].l,qty:n(qty.value),unitPrice:unit(n(qty.value)),logoUploaded:!!S.logo}:{};
 load().then(c=>{if(c)init(c)});
 }
 </script>
+<script src="chat.js" defer></script>
 </body>
 </html>

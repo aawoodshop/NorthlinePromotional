@@ -2,7 +2,7 @@ import { next } from '@vercel/functions';
 
 // Protects the admin page with a username and password (HTTP Basic Auth).
 // Set ADMIN_USER and ADMIN_PASSWORD in Vercel: Project > Settings > Environment Variables.
-export const config = { matcher: ['/admin.html', '/admin', '/admin/:path*'] };
+export const config = { matcher: ['/admin.html', '/admin', '/admin/:path*', '/inbox.html', '/inbox', '/api/:path*'] };
 
 function same(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
