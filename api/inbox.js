@@ -32,7 +32,7 @@ export async function GET(request) {
       return json({ messages });
     }
     const status = u.searchParams.get('status') === 'closed' ? 'closed' : 'open';
-    const conversations = await db(`chat_conversations?select=id,visitor_name,visitor_email,context,status,unread_by_agent,created_at,last_message_at&status=eq.${status}&order=last_message_at.desc&limit=200`);
+    const conversations = await db(`chat_conversations?select=id,visitor_name,visitor_email,visitor_phone,context,status,unread_by_agent,created_at,last_message_at&status=eq.${status}&order=last_message_at.desc&limit=200`);
     return json({ conversations });
   } catch (e) { return json({ error: e.message }, e.status || 500) }
 }

@@ -67,15 +67,15 @@
 
   function drawStart(err) {
     body.innerHTML = `<p class="note">Hi! Ask us anything about custom lanyards, prices, proofs or delivery. We'll reply here or by email.</p>`;
-    foot.innerHTML = `<form id="olc-f1"><input id="olc-n" required maxlength="80" placeholder="Your name" autocomplete="name"><input id="olc-e" type="email" required maxlength="160" placeholder="Email" autocomplete="email"><textarea id="olc-m" required maxlength="2000" placeholder="Your message"></textarea>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="send" type="submit">Start chat</button></form>`;
+    foot.innerHTML = `<form id="olc-f1"><input id="olc-n" required maxlength="80" placeholder="Your name" autocomplete="name"><input id="olc-e" type="email" required maxlength="160" placeholder="Email" autocomplete="email"><input id="olc-p" type="tel" required minlength="7" maxlength="30" pattern="[0-9+()\-. ]{7,30}" placeholder="Phone number" autocomplete="tel" inputmode="tel" title="Phone number, digits only (you can use + ( ) - spaces)"><textarea id="olc-m" required maxlength="2000" placeholder="Your message"></textarea>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="send" type="submit">Start chat</button></form>`;
     $('olc-f1').onsubmit = async e => {
       e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
       try {
         const ctx = (typeof window.olChatContext === 'function' ? window.olChatContext() : {}) || {};
         ctx.page = location.href;
-        const r = await rpc('chat_start', { p_name: $('olc-n').value, p_email: $('olc-e').value, p_body: $('olc-m').value, p_context: ctx });
+        const r = await rpc('chat_start', { p_name: $('olc-n').value, p_email: $('olc-e').value, p_body: $('olc-m').value, p_context: ctx, p_phone: $('olc-p').value.trim() });
         conv = { id: r[0].conversation_id, token: r[0].token }; keep(conv); last = 0; msgs = []; drawReply(); await poll();
-      } catch (er) { drawStart('Could not send. Please try again.') }
+      } catch (er) { drawStart(/phone/.test(er.message) ? 'Please enter a valid phone number.' : 'Could not send. Please try again.') }
     };
   }
 
