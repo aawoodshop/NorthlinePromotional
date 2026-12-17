@@ -14,6 +14,13 @@ Prototype supplier website for a US lanyard manufacturer selling to promotional 
 
 The site must be served over HTTP (GitHub Pages or any web server); opening `index.html` straight from disk can't load `config.json`.
 
-The admin has no login yet: anyone who opens `admin.html` can only change their own draft, not the live site. A shared admin with login and instant saving needs a backend such as Supabase.
+## Admin login
+
+On Vercel, `middleware.js` asks for a username and password before showing `admin.html`. Set them in Vercel under **Project > Settings > Environment Variables**:
+
+- `ADMIN_USER`: the admin username
+- `ADMIN_PASSWORD`: the admin password
+
+Then redeploy (Deployments > ... > Redeploy). Until both are set, the admin page shows a "not set up" message. Saving changes straight to the live site (without replacing config.json on GitHub) still needs a backend such as Supabase.
 
 Company name, ASI number, contact details and prices are placeholders.
