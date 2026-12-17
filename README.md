@@ -1,4 +1,4 @@
-# Northline Promotions
+# OrlandoLanyards
 
 Prototype supplier website for a US lanyard manufacturer selling to promotional products distributors.
 

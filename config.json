@@ -1,10 +1,10 @@
 {
   "brand": {
-    "name": "Northline Promotions",
+    "name": "OrlandoLanyards",
     "primary": "#1240e0",
     "dark": "#0b1020",
     "accent": "#e4002b",
-    "email": "orders@northline.example",
+    "email": "orders@orlandolanyards.example",
     "phone": "(555) 010-2040",
     "asi": "000000",
     "ppai": "000000",
@@ -19,11 +19,11 @@
     "trust": ["Printed and assembled in the USA", "Rush in 3 business days", "Blind shipping on every order", "Free digital proof on every order"],
     "straps": [
       {"color": "#1f4fd1", "text": "MADE IN USA"},
-      {"color": "#e4002b", "text": "NORTHLINE"},
+      {"color": "#e4002b", "text": "ORLANDOLANYARDS"},
       {"color": "#f7f7f5", "text": "ACME CONF 2027"},
       {"color": "#1f6b3a", "text": "RUSH 3 DAYS"},
       {"color": "#ef7d00", "text": "BLIND SHIP"},
-      {"color": "#5b2a86", "text": "NORTHLINE"}
+      {"color": "#5b2a86", "text": "ORLANDOLANYARDS"}
     ]
   },
   "configurator": {
