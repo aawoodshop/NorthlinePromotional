@@ -1,52 +1,75 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lanyard supplier site</title>
-<meta name="claude:search" content="A prototype website for a US lanyard manufacturer that sells to promotional products distributors. A dark hero with printed straps leads into a configurator where visitors upload a logo, choose width, material, color and hardware, and see a live hanging lanyard with badge, a close-up and material swatches, plus instant quantity pricing with wholesale and suggested retail columns. Below are best sellers, Made in USA figures, how proofs work, free samples and a quote form. Like a B2B product configurator or supplier storefront.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A prototype website for a US lanyard manufacturer that sells to promotional products distributors. A dark hero with printed straps leads into a configurator where visitors upload a logo, choose width, material, color and hardware, and see a live hanging lanyard with badge, a close-up and material swatches, plus instant quantity pricing. Below are best sellers, Made in USA figures, how proofs work and a samples form. All text, prices and colors come from a settings file edited in an admin panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a supplier storefront for busy distributors, confident and industrial
-   IDEA the mill's own printed webbing: straps carry the brand, the specs and the prices
-   PICTURE hero of crossing printed straps; the live hanging lanyard in the configurator
-   COLOUR ink #0b1020 bands, white ground, cobalt #1240e0 working colour, signal red #e4002b for Made in USA
-   TYPE Space Grotesk display + Inter text
-   LAYOUT laptop: sticky nav, dark hero split title/straps, configurator stage + control card, price table, bands below; phone: title, short strap band, stage, controls */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef0f8);--mut:light-dark(#555b6e,#a3a9bd);--line:light-dark(#dfe2ea,#262b3d);--zone:light-dark(#f1f4ff,#121831);--card:light-dark(#fff,#10152a);--co:light-dark(#1240e0,#5b7cff);--red:#e4002b;--night:#0b1020;--metal1:light-dark(#f2f3f6,#cfd3dc);--metal2:light-dark(#8a909c,#6b7180)}
+:root{color-scheme:light dark;--p:#1240e0;--night:#0b1020;--red:#e4002b;--co:light-dark(var(--p),color-mix(in srgb,var(--p) 65%,white));--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef0f8);--mut:light-dark(#555b6e,#a3a9bd);--line:light-dark(#dfe2ea,#262b3d);--zone:light-dark(#f1f4ff,#121831);--card:light-dark(#fff,#10152a);--metal1:light-dark(#f2f3f6,#cfd3dc);--metal2:light-dark(#8a909c,#6b7180)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-section,header{scroll-margin-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.06;margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px);color:#fff;padding-block:12px!important;padding-top:calc(12px + env(safe-area-inset-top,0px))!important;border-bottom:1px solid #1d2440}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.draft{background:#ffd84d;color:#1a1500;font-size:14px;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.draft a,.draft button{color:#1a1500;font:600 14px Inter,sans-serif;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 94%,transparent);backdrop-filter:blur(8px);color:#fff;padding-block:12px!important;padding-top:calc(12px + env(safe-area-inset-top,0px))!important;border-bottom:1px solid #ffffff14}
 nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .logo{font:700 19px "Space Grotesk",sans-serif;margin-right:auto;display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none}
 .logo svg{flex:none}
-nav .links a{color:#c9cfe4;text-decoration:none;font-size:15px}
-nav .links a:hover{color:#fff}
 .links{display:flex;gap:22px;flex-wrap:wrap}
-.navcta{font:600 14px Inter,sans-serif;color:#fff;background:var(--co);padding:9px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
-.hero{background:var(--night);color:#fff;margin-top:0;padding-bottom:0!important;overflow:hidden}
+.links a{color:#c9cfe4;text-decoration:none;font-size:15px}
+.links a:hover{color:#fff}
+.navcta{font:600 14px Inter,sans-serif;color:#fff;background:var(--p);padding:9px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.links{display:none}}
+</style>
+<div class="draft" id="draft" hidden><span>You're seeing your unpublished draft from the admin panel.</span><a href="admin.html">Open admin</a><button type="button" id="dropDraft">Show published version</button></div>
+<nav class="band"><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="var(--co)" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="var(--red)"/></svg><span class="bn"></span></a>
+  <span class="links"><a href="#cfg">Configure</a><a href="#best">Best sellers</a><a href="#usa">Made in USA</a><a href="#how">How it works</a></span>
+  <a class="navcta" href="#quote">Free samples</a>
+</div></nav>
+
+<style>
+.hero{background:var(--night);color:#fff;padding-bottom:0!important;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .hero h1{font-size:clamp(36px,5vw,60px);max-width:13ch}
-.hero p.lead{font-size:18px;color:#c9cfe4;max-width:40ch;margin:18px 0 26px}
+.lead{font-size:18px;color:#c9cfe4;max-width:40ch;margin:18px 0 26px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.btnP{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--co);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btnP{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--p);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .btnP:hover{filter:brightness(1.12)}
-.btnG{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border:1px solid #3a4366;border-radius:6px;color:#fff;display:inline-flex;align-items:center;text-decoration:none}
+.btnG{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border:1px solid #ffffff40;border-radius:6px;color:#fff;display:inline-flex;align-items:center;text-decoration:none}
 .btnG:hover{border-color:#fff}
-.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;padding-bottom:clamp(36px,5vw,64px);max-width:520px;margin:0;list-style:none;padding-left:0}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;padding:0 0 clamp(36px,5vw,64px);max-width:520px;margin:0;list-style:none}
 .trust li{display:flex;gap:10px;align-items:center;font-size:15px;color:#e6e9f5}
 .trust li::before{content:"";width:18px;height:6px;border-radius:3px;background:var(--co);flex:none}
-.trust li.us::before{background:var(--red)}
+.trust li:first-child::before{background:var(--red)}
 .heroart{position:relative;align-self:stretch;min-height:420px}
 .heroart svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.heroart{min-height:180px;margin:0 calc(-1*max(5vw,16px))}.trust{padding-bottom:8px}}
+@media(max-width:600px){.trust{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1 data-t="hero.title"></h1>
+    <p class="lead" data-t="hero.lead"></p>
+    <div class="ctas"><a class="btnP" href="#cfg" data-t="hero.cta1"></a><a class="btnG" href="#quote" data-t="hero.cta2"></a></div>
+    <ul class="trust" id="trust"></ul>
+  </div>
+  <div class="heroart" aria-hidden="true"><svg id="heroSvg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice"></svg></div>
+</div></header>
+
+<style>
 .cfghead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .cfghead h2{font-size:clamp(28px,3.2vw,38px)}
 .cfghead p{margin:0;color:var(--mut);max-width:46ch}
@@ -67,7 +90,7 @@ nav .links a:hover{color:#fff}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .seg button:hover{border-color:var(--co)}
-.seg button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.seg button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
 .seg i{width:22px;height:10px;border-radius:2px;display:block;flex:none;background:#5d6b8f}
 .sw{display:flex;flex-wrap:wrap;gap:8px}
 .sw button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
@@ -80,7 +103,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--co);out
 .linkbtn{border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px;text-decoration:underline}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
 .chk{display:flex;gap:10px;align-items:center;font-size:15px;padding:3px 0}
-.chk input{width:20px;height:20px;accent-color:var(--co)}
+.chk input{width:20px;height:20px;accent-color:var(--p)}
 .prices{margin-top:36px}
 .ph{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .ph h2{font-size:28px}
@@ -90,77 +113,18 @@ th,td{text-align:right;padding:12px 16px;border-bottom:1px solid var(--line);whi
 tbody tr:last-child td{border-bottom:0}
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:13px;color:var(--mut);font-weight:600;background:var(--zone)}
-tr.on td{background:color-mix(in srgb,var(--co) 10%,transparent);font-weight:600}
+tr.on td{background:color-mix(in srgb,var(--p) 10%,transparent);font-weight:600}
 tr.on td:first-child{box-shadow:inset 3px 0 var(--co)}
 tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--zone)}
 .pfoot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .note{font-size:13px;color:var(--mut)}
-h2.sec{font-size:clamp(28px,3.2vw,40px);margin-bottom:26px;max-width:22ch}
-.best{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.prod{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
-.prod .pic{height:120px;position:relative;background:var(--zone)}
-.prod .pic svg{position:absolute;inset:0;width:100%;height:100%}
-.prod div.t{padding:14px 16px 16px;display:grid;gap:4px}
-.prod h3{font-size:18px}
-.prod p{margin:0;font-size:14px;color:var(--mut)}
-.prod .from{font:600 15px Inter,sans-serif;color:var(--ink);margin-top:6px}
-.prod button{margin-top:8px;justify-self:start;font:600 14px Inter,sans-serif;color:var(--co);background:none;border:0;padding:0;cursor:pointer}
-.usa{background:var(--night);color:#fff;position:relative;overflow:hidden}
-.usa .wrap{position:relative}
-.usa h2.sec{color:#fff}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid #2a3255;padding-top:26px}
-.stats .num{font-size:clamp(40px,5.4vw,64px)}
-.stats .num span{color:var(--red)}
-.stats p{color:#c0c7de;margin:8px 0 0;max-width:30ch}
-.usa .flagstrap{position:absolute;right:-40px;top:-30px;width:420px;height:140px;transform:rotate(-8deg);opacity:.9}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s;position:relative}
-.steps>div{counter-increment:s;position:relative;padding-top:58px}
-.steps>div::before{content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--co);color:#fff;font:700 18px "Space Grotesk",sans-serif;display:grid;place-items:center;z-index:1}
-.steps>div::after{content:"";position:absolute;top:20px;left:42px;right:-24px;height:2px;background:var(--line)}
-.steps>div:last-child::after{display:none}
-.steps h3{font-size:19px;margin-bottom:6px}
-.steps p{margin:0;color:var(--mut)}
-.zone{background:var(--zone)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.two p{max-width:46ch}
-.pack{display:flex;gap:6px;margin:22px 0}
-.pack i{flex:1;height:64px;border-radius:4px;display:block}
-form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-form.q .full{grid-column:1/-1}
-form.q label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.ok{background:var(--zone);border-left:3px solid var(--co);padding:12px 14px;border-radius:4px}
-footer{background:var(--night);color:#a9b1cc;font-size:14px}
-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
-footer h4{color:#fff;font:600 14px Inter,sans-serif;margin:0 0 10px}
-footer a{color:#c9cfe4;text-decoration:none;display:block;padding:2px 0}
-footer .logo{margin-bottom:10px}
-footer .legal{grid-column:1/-1;border-top:1px solid #1d2440;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:980px){.best{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.cfg,.two,.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static}.fig{height:450px}.heroart{min-height:180px;margin:0 calc(-1*max(5vw,16px))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>div::after{display:none}.trust{padding-bottom:8px}}
-@media(max-width:600px){nav .links{display:none}.trust{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}form.q{grid-template-columns:minmax(0,1fr)}th,td{padding:9px 8px;font-size:13px}.ticket .num{font-size:34px}.fig{height:540px}.best{grid-template-columns:minmax(0,1fr)}.usa .flagstrap{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.cfg{grid-template-columns:minmax(0,1fr)}.stage{position:static}.fig{height:450px}}
+@media(max-width:600px){th,td{padding:9px 8px;font-size:13px}.ticket .num{font-size:34px}.fig{height:540px}}
 </style>
-
-<nav class="band"><div class="wrap">
-  <a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="#e4002b"/></svg>Northline Promotions</a>
-  <span class="links"><a href="#cfg">Configure</a><a href="#best">Best sellers</a><a href="#usa">Made in USA</a><a href="#how">How it works</a></span>
-  <a class="navcta" href="#quote">Free samples</a>
-</div></nav>
-
-<header class="hero band" id="top"><div class="wrap">
-  <div>
-    <h1>Custom lanyards, made in the USA for distributors</h1>
-    <p class="lead">Price any lanyard in 30 seconds, get a proof in 4 hours and ship blind to your client in as little as 3 business days.</p>
-    <div class="ctas"><a class="btnP" href="#cfg">Configure and price</a><a class="btnG" href="#quote">Request free samples</a></div>
-    <ul class="trust"><li class="us">Printed and assembled in the USA</li><li>Rush in 3 business days</li><li>Blind shipping on every order</li><li>Free digital proof on every order</li></ul>
-  </div>
-  <div class="heroart" aria-hidden="true"><svg id="heroSvg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice"></svg></div>
-</div></header>
-
 <main>
 <section class="band" id="cfg"><div class="wrap">
- <div class="cfghead"><h2>Build your lanyard</h2><p>Change any option and the preview and prices update. ASI 000000 · PPAI 000000 · SAGE 00000</p></div>
+ <div class="cfghead"><h2 data-t="configurator.title"></h2><p><span data-t="configurator.subtitle"></span> <span id="nums"></span></p></div>
  <div class="cfg">
   <div class="stage">
    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Lanyard preview"></svg></div>
@@ -173,7 +137,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1d2440;padding-top:16px;dis
   <div class="ctl">
    <div class="f"><span class="lb">Logo or text</span>
     <div class="up"><label class="btn" for="file">Upload logo</label><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml"><button class="linkbtn" id="clr" type="button" hidden>Remove logo</button></div>
-    <input type="text" id="txt" value="ACME CONF 2027" maxlength="40" aria-label="Imprint text" style="margin-top:10px">
+    <input type="text" id="txt" maxlength="40" aria-label="Imprint text" style="margin-top:10px">
     <p class="hint">PNG, SVG or JPG. A vector file gives the cleanest proof.</p></div>
    <div class="f"><span class="lb">Width <em id="wv"></em></span><div class="seg" id="width"></div></div>
    <div class="f"><span class="lb">Material and print</span><div class="seg" id="mat"></div></div>
@@ -185,50 +149,84 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1d2440;padding-top:16px;dis
     <label class="chk"><input type="checkbox" id="bkl">Detachable buckle</label>
     <label class="chk"><input type="checkbox" id="both">Print both sides</label></div>
    <div class="f"><span class="lb">Turnaround</span><div class="seg" id="turn"></div></div>
-   <div class="f"><label for="qty">Quantity</label><input type="number" id="qty" min="250" step="50" value="5000"></div>
+   <div class="f"><label for="qty">Quantity</label><input type="number" id="qty" step="50"></div>
   </div>
  </div>
-
  <div class="prices">
   <div class="ph"><h2>Price by quantity</h2><label class="chk"><input type="checkbox" id="retail" checked>Show suggested retail for your client</label></div>
   <div class="scroll"><table><thead><tr><th>Quantity</th><th>Your price / unit</th><th id="rh">Suggested retail / unit</th><th>Order total</th></tr></thead><tbody id="tb"></tbody></table></div>
   <div class="pfoot">
    <button class="btnP" id="go" type="button">Request proof &amp; quote</button>
-   <span class="note">Sample prices for this prototype. Includes one setup and a free digital proof; nothing is produced before you approve it.</span>
+   <span class="note" id="pnote"></span>
   </div>
  </div>
 </div></section>
 
+<style>
+h2.sec{font-size:clamp(28px,3.2vw,40px);margin-bottom:26px;max-width:22ch}
+.zone{background:var(--zone)}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.prod{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.prod .pic{height:120px;position:relative;background:var(--zone)}
+.prod .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.prod .t{padding:14px 16px 16px;display:grid;gap:4px}
+.prod h3{font-size:18px}
+.prod p{margin:0;font-size:14px;color:var(--mut)}
+.prod .from{font:600 15px Inter,sans-serif;color:var(--ink);margin-top:6px}
+.prod button{margin-top:8px;justify-self:start;font:600 14px Inter,sans-serif;color:var(--co);background:none;border:0;padding:0;cursor:pointer}
+</style>
 <section class="band zone" id="best"><div class="wrap">
  <h2 class="sec">Best sellers</h2>
  <div class="best" id="bestGrid"></div>
 </div></section>
 
-<section class="band usa" id="usa"><svg class="flagstrap" viewBox="0 0 420 140" aria-hidden="true"><rect x="0" y="40" width="420" height="40" fill="#e4002b"/><rect x="0" y="40" width="420" height="40" fill="url(#st)" opacity=".25"/><text x="20" y="67" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" letter-spacing="2">MADE IN USA · MADE IN USA · MADE IN USA</text><rect x="0" y="86" width="420" height="22" fill="#1240e0"/><defs><pattern id="st" width="4" height="40" patternUnits="userSpaceOnUse"><rect width="2" height="40" fill="#fff"/></pattern></defs></svg><div class="wrap">
- <h2 class="sec">Made in the USA, shipped faster than any import</h2>
- <div class="stats">
-  <div><div class="num">3<span>.</span> days</div><p>Rush production on screen-printed polyester, from proof approval to the dock.</p></div>
-  <div><div class="num">40,000</div><p>Lanyards a day across our print, sublimation and assembly lines.</p></div>
-  <div><div class="num">0%</div><p>Import duty or port delays. Every strap is printed and assembled in our plant.</p></div>
- </div>
+<style>
+.usa{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.usa h2.sec{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;border-top:1px solid #ffffff22;padding-top:26px;position:relative}
+.stats .num{font-size:clamp(40px,5.4vw,64px)}
+.stats p{color:#c0c7de;margin:8px 0 0;max-width:30ch}
+.flagstrap{position:absolute;right:-40px;top:-30px;width:420px;height:140px;transform:rotate(-8deg)}
+@media(max-width:600px){.flagstrap{display:none}}
+</style>
+<section class="band usa" id="usa"><svg class="flagstrap" viewBox="0 0 420 140" aria-hidden="true"><defs><pattern id="st" width="4" height="40" patternUnits="userSpaceOnUse"><rect width="2" height="40" fill="#fff"/></pattern></defs><rect x="0" y="40" width="420" height="40" fill="var(--red)"/><rect x="0" y="40" width="420" height="40" fill="url(#st)" opacity=".25"/><text x="20" y="67" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" letter-spacing="2">MADE IN USA · MADE IN USA · MADE IN USA</text><rect x="0" y="86" width="420" height="22" fill="var(--p)"/></svg><div class="wrap">
+ <h2 class="sec" data-t="usa.title"></h2>
+ <div class="stats" id="stats"></div>
 </div></section>
 
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px;counter-reset:s}
+.steps>div{counter-increment:s;position:relative;padding-top:58px}
+.steps>div::before{content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--p);color:#fff;font:700 18px "Space Grotesk",sans-serif;display:grid;place-items:center;z-index:1}
+.steps>div::after{content:"";position:absolute;top:20px;left:42px;right:-24px;height:2px;background:var(--line)}
+.steps>div:last-child::after{display:none}
+.steps h3{font-size:19px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut)}
+@media(max-width:860px){.steps>div::after{display:none}}
+</style>
 <section class="band" id="how"><div class="wrap">
- <h2 class="sec">How ordering works</h2>
- <div class="steps">
-  <div><h3>Configure and price</h3><p>Pick options above and see your price and your client's suggested retail.</p></div>
-  <div><h3>Send your art</h3><p>Upload the logo. We return a digital proof within 4 business hours.</p></div>
-  <div><h3>Approve the proof</h3><p>Production starts only after you approve. Changes before approval are free.</p></div>
-  <div><h3>Blind ship to your client</h3><p>Plain packaging and your client's address. Our name never appears.</p></div>
- </div>
+ <h2 class="sec" data-t="steps.title"></h2>
+ <div class="steps" id="steps"></div>
 </div></section>
 
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.two p{max-width:46ch}
+.pack{display:flex;gap:6px;margin:22px 0}
+.pack i{flex:1;height:64px;border-radius:4px;display:block}
+form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+form.q .full{grid-column:1/-1}
+form.q label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.ok{background:var(--zone);border-left:3px solid var(--co);padding:12px 14px;border-radius:4px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form.q{grid-template-columns:minmax(0,1fr)}}
+</style>
 <section class="band zone" id="quote"><div class="wrap two">
  <div>
-  <h2 class="sec">Free samples for distributors</h2>
-  <p>Get a pack of our six best-selling lanyards, or a printed sample with your client's logo, shipped free. Send your ASI, PPAI or SAGE number and we'll set up your distributor pricing.</p>
-  <div class="pack" aria-hidden="true"><i style="background:#141416"></i><i style="background:#1f4fd1"></i><i style="background:#c8102e"></i><i style="background:#1f6b3a"></i><i style="background:#ef7d00"></i><i style="background:#5b2a86"></i></div>
-  <p class="note">Questions: orders@northline.example · (555) 010-2040</p>
+  <h2 class="sec" data-t="samples.title"></h2>
+  <p data-t="samples.text"></p>
+  <div class="pack" id="pack" aria-hidden="true"></div>
+  <p class="note">Questions: <span data-t="brand.email"></span> · <span data-t="brand.phone"></span></p>
  </div>
  <form class="q" id="qf">
   <div><label for="qn">Name</label><input type="text" id="qn" required></div>
@@ -241,123 +239,147 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1d2440;padding-top:16px;dis
 </div></section>
 </main>
 
+<style>
+footer{background:var(--night);color:#a9b1cc;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font:600 14px Inter,sans-serif;margin:0 0 10px}
+footer a{color:#c9cfe4;text-decoration:none;display:block;padding:2px 0}
+footer .logo{margin-bottom:10px}
+footer .legal{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:980px){footer .wrap{grid-template-columns:1fr 1fr}}
+</style>
 <footer class="band"><div class="wrap">
- <div><a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="#e4002b"/></svg>Northline Promotions</a><p style="margin:0;max-width:34ch">Custom lanyards printed and assembled in the USA, sold only through promotional products distributors.</p></div>
+ <div><a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="var(--co)" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="var(--red)"/></svg><span class="bn"></span></a><p style="margin:0;max-width:34ch" data-t="brand.footer"></p></div>
  <div><h4>Products</h4><a href="#cfg">Configurator</a><a href="#best">Best sellers</a><a href="#quote">Samples</a></div>
- <div><h4>Company</h4><a href="#usa">Made in USA</a><a href="#how">How it works</a><a href="#quote">Contact</a></div>
- <div><h4>Industry</h4><span>ASI 000000</span><br><span>PPAI 000000</span><br><span>SAGE 00000</span></div>
+ <div><h4>Company</h4><a href="#usa">Made in USA</a><a href="#how">How it works</a><a href="admin.html">Admin</a></div>
+ <div><h4>Industry</h4><div id="ids"></div></div>
  <div class="legal"><span>Sample company and figures for this prototype</span><span>Blind shipping · PromoStandards coming soon</span></div>
 </div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={w:2,m:0,c:2,i:0,a:0,t:0,logo:null,logoAR:1};
-const W=[{l:'3/8"',in:.375,p:0},{l:'5/8"',in:.625,p:.06},{l:'3/4"',in:.75,p:.1},{l:'1"',in:1,p:.18}];
-const M=[{l:'Polyester',p:.42,k:'rib',sw:'repeating-linear-gradient(90deg,#5d6b8f 0 2px,#7684a8 2px 4px)'},{l:'Nylon',p:.58,k:'fine',sw:'repeating-linear-gradient(0deg,#5d6b8f 0 1px,#7684a8 1px 3px)'},{l:'Satin',p:.66,k:'gloss',sw:'linear-gradient(#9aa6c6,#5d6b8f 55%,#46526f)'},{l:'Woven',p:.78,k:'weave',sw:'repeating-conic-gradient(#5d6b8f 0 25%,#7684a8 0 50%) 0 0/6px 6px'},{l:'Full-color dye-sub',p:.62,k:'sub',sw:'linear-gradient(90deg,#e4002b,#ef7d00,#1f6b3a,#1f4fd1,#5b2a86)'}];
-const C=[['Black','#141416'],['Navy','#1b2a52'],['Royal','#1f4fd1'],['Red','#c8102e'],['Forest','#1f6b3a'],['Orange','#ef7d00'],['Purple','#5b2a86'],['Gray','#8a8f99'],['White','#f7f7f5']];
-const I=[['White','#ffffff'],['Black','#111111'],['Gold','#d4a72c'],['Silver','#c6c9cf'],['Red','#d11a2a']];
-const A=[{l:'J-hook',p:0},{l:'Bulldog clip',p:.05},{l:'Swivel hook',p:.07},{l:'Split ring',p:.03}];
-const T=[{l:'Standard · 10 days',f:1},{l:'Rush · 3 days',f:1.22}];
-const Q=[500,1000,2500,5000,10000,20000];
+const KEY='nlp-draft';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=s=>/^#[0-9a-f]{6}$/i.test(s||'')?s:'#888888';
+const n=(v,d=0)=>Number.isFinite(+v)?+v:d;
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+let CFG,P,S,M,W,A,C,I,T;
+const usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:v<10?2:0,maximumFractionDigits:v<10?2:0});
+
+async function load(){let draft=null;try{const d=localStorage.getItem(KEY);if(d)draft=JSON.parse(d)}catch(e){}
+ if(draft){$('draft').hidden=false;return draft}
+ try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+ document.body.insertAdjacentHTML('afterbegin','<div class="draft">Settings file config.json could not be loaded. Open this site from a web server or GitHub Pages.</div>');return null}
+
+function init(cfg){CFG=cfg;P=cfg.pricing;
+ const r=document.documentElement.style;r.setProperty('--p',hex(cfg.brand.primary));r.setProperty('--night',hex(cfg.brand.dark));r.setProperty('--red',hex(cfg.brand.accent));
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=get(cfg,el.dataset.t)??'');
+ document.querySelectorAll('.bn').forEach(el=>el.textContent=cfg.brand.name);
+ document.title=cfg.brand.name+' · Custom lanyards';
+ const b=cfg.brand,ids=[['ASI',b.asi],['PPAI',b.ppai],['SAGE',b.sage]].filter(x=>x[1]);
+ $('ids').innerHTML=ids.map(x=>`<div>${esc(x[0])} ${esc(x[1])}</div>`).join('');$('nums').textContent=ids.map(x=>x[0]+' '+x[1]).join(' · ');
+ $('trust').innerHTML=(cfg.hero.trust||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+ $('stats').innerHTML=(cfg.usa.stats||[]).map(s=>`<div><div class="num">${esc(s.value)}</div><p>${esc(s.text)}</p></div>`).join('');
+ $('steps').innerHTML=(cfg.steps.items||[]).map(s=>`<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
+ $('pack').innerHTML=cfg.colors.strap.slice(0,6).map(c=>`<i style="background:${hex(c.hex)}"></i>`).join('');
+ M=P.materials;W=P.widths;A=P.hardware;C=cfg.colors.strap.map(c=>[c.name,hex(c.hex)]);I=cfg.colors.imprint.map(c=>[c.name,hex(c.hex)]);
+ T=[{l:`Standard · ${n(P.standardDays)} days`,f:1},{l:`Rush · ${n(P.rushDays)} days`,f:n(P.rushMult,1)}];
+ S={w:Math.min(2,W.length-1),m:0,c:Math.min(2,C.length-1),i:0,a:0,t:0,logo:null,logoAR:1};
+ $('txt').value=cfg.configurator.defaultText||'';$('qty').value=n(cfg.configurator.defaultQty,5000);$('qty').min=n(P.minQty,1);
+ $('pnote').textContent=`Sample prices for this prototype. Orders under ${n(P.setupUnder).toLocaleString('en-US')} pcs include a ${usd(n(P.setupFee))} setup. Free digital proof; nothing is produced before you approve it.`;
+ seg($('width'),W,'w',o=>esc(o.label));seg($('mat'),M,'m',o=>`<i style="background:${SW[o.texture]||SW.rib}"></i>${esc(o.name)}`);seg($('att'),A,'a',o=>esc(o.name));seg($('turn'),T,'t',o=>esc(o.l));sw($('col'),C,'c');sw($('ink'),I,'i');
+ heroArt();bestSellers();upd()}
+
+const SW={rib:'repeating-linear-gradient(90deg,#5d6b8f 0 2px,#7684a8 2px 4px)',fine:'repeating-linear-gradient(0deg,#5d6b8f 0 1px,#7684a8 1px 3px)',gloss:'linear-gradient(#9aa6c6,#5d6b8f 55%,#46526f)',weave:'repeating-conic-gradient(#5d6b8f 0 25%,#7684a8 0 50%) 0 0/6px 6px',sub:'linear-gradient(90deg,#e4002b,#ef7d00,#1f6b3a,#1f4fd1,#5b2a86)'};
 const brk=$('brk'),bkl=$('bkl'),both=$('both'),qty=$('qty'),txt=$('txt');
-const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:n<10?2:0,maximumFractionDigits:n<10?2:0});
-const tier=q=>q>=20000?.62:q>=10000?.68:q>=5000?.76:q>=2500?.86:q>=1000?1:1.18;
-function price(q,m,w,a,b1,b2,two,t){let p=(M[m].p+W[w].p)*tier(q)+A[a].p+(b1?.04:0)+(b2?.09:0)+(two&&M[m].k!=='sub'?.07:0);p*=T[t].f;const setup=q<2500?95/q:0;return Math.round((p+setup)*1000)/1000}
+function mult(q){const t=[...P.tiers].sort((a,b)=>n(b.min)-n(a.min));for(const x of t)if(q>=n(x.min))return n(x.mult,1);return 1}
+function price(q,m,w,a,b1,b2,two,t){const mat=M[m]||M[0];let p=(n(mat.base)+n(W[w]?.add))*mult(q)+n(A[a]?.add)+(b1?n(P.breakaway):0)+(b2?n(P.buckle):0)+(two&&mat.texture!=='sub'?n(P.bothSides):0);p*=T[t].f;const setup=q<n(P.setupUnder)?n(P.setupFee)/q:0;return Math.round((p+setup)*1000)/1000}
 const unit=q=>price(q,S.m,S.w,S.a,brk.checked,bkl.checked,both.checked,S.t);
-function seg(el,arr,key,lab){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${S[key]===i}">${lab(o)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setK(key,+b.dataset.i)}}
-function sw(el,arr,key){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" title="${o[0]}" aria-label="${o[0]}" aria-pressed="${S[key]===i}" style="background:${o[1]}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setK(key,+b.dataset.i)}}
+const retail=v=>Math.round(v/Math.max(.05,1-n(P.retailMargin,40)/100)*100)/100;
 const groups={w:'width',m:'mat',a:'att',t:'turn',c:'col',i:'ink'};
+function seg(el,arr,key,lab){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${S[key]===i}">${lab(o)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)setK(key,+b.dataset.i)}}
+function sw(el,arr,key){el.innerHTML=arr.map((o,i)=>`<button type="button" data-i="${i}" title="${esc(o[0])}" aria-label="${esc(o[0])}" aria-pressed="${S[key]===i}" style="background:${o[1]}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)setK(key,+b.dataset.i)}}
 function setK(key,v){S[key]=v;[...$(groups[key]).children].forEach((x,i)=>x.setAttribute('aria-pressed',i===v));upd()}
-seg($('width'),W,'w',o=>o.l);seg($('mat'),M,'m',o=>`<i style="background:${o.sw}"></i>${o.l}`);seg($('att'),A,'a',o=>o.l);seg($('turn'),T,'t',o=>o.l);sw($('col'),C,'c');sw($('ink'),I,'i');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function texture(id,k,col){const light=/f7f7f5|8a8f99|ef7d00/.test(col);const sh=light?'rgba(0,0,0,.09)':'rgba(255,255,255,.08)';
+function texture(id,k,col){const light=/f7f7f5|ffffff|8a8f99|ef7d00/i.test(col);const sh=light?'rgba(0,0,0,.09)':'rgba(255,255,255,.08)';
  if(k==='rib')return `<pattern id="${id}" width="4" height="400" patternUnits="userSpaceOnUse"><rect width="2" height="400" fill="${sh}"/></pattern>`;
  if(k==='fine')return `<pattern id="${id}" width="400" height="3" patternUnits="userSpaceOnUse"><rect width="400" height="1" fill="${sh}"/></pattern>`;
  if(k==='weave')return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="${sh}"/><rect x="3" y="3" width="3" height="3" fill="${sh}"/></pattern>`;
  if(k==='gloss')return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>`;
  return `<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`}
-function strap(x0,x1,y,h,label,o){o=o||{};const col=o.col||C[S.c][1],ink=I[S.i][1],m=M[o.m??S.m];let s=`<rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="${col}"/><rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="url(#${o.tx||'tx'})"/>`;
- if(o.plain){if(label)s+=`<text x="${x0}" y="${y-h/2-8}" fill="var(--mut)" font-size="12" font-family="Inter,sans-serif">${label}</text>`;return s}
- const ih=h*.66;let iw;
- if(S.logo){iw=ih*S.logoAR}else{iw=Math.max(ih*2,(txt.value.length||1)*ih*.62)}
- iw=Math.min(iw,(x1-x0)*.78);
- const gap=Math.max(ih*1.4,24),step=iw+gap,skip=[];
- const B1=o.brk&&brk.checked,B2=o.bkl&&bkl.checked;
+const RB='<linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#e4002b"/><stop offset=".3" stop-color="#ef7d00"/><stop offset=".55" stop-color="#1f6b3a"/><stop offset=".8" stop-color="#1f4fd1"/><stop offset="1" stop-color="#5b2a86"/></linearGradient>';
+function strap(x0,x1,y,h,label,o){o=o||{};const mat=M[S.m],sub=mat.texture==='sub',col=C[S.c][1],ink=I[S.i][1];
+ let s=`<rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="${sub?'url(#rb)':col}"/><rect x="${x0}" y="${y-h/2}" width="${x1-x0}" height="${h}" rx="2" fill="url(#tx)"/>`;
+ const ih=h*.66;let iw=S.logo?ih*S.logoAR:Math.max(ih*2,(txt.value.length||1)*ih*.62);iw=Math.min(iw,(x1-x0)*.78);
+ const gap=Math.max(ih*1.4,24),step=iw+gap,skip=[],B1=o.brk&&brk.checked,B2=o.bkl&&bkl.checked;
  if(B1)skip.push(x0+(x1-x0)*.3);if(B2)skip.push(x0+(x1-x0)*.72);
  for(let x=x0+gap/2;x+iw<x1-4;x+=step){if(skip.some(k=>x<k+h*.9&&x+iw>k-h*.9))continue;
-  s+=S.logo?`<image href="${S.logo}" x="${x}" y="${y-ih/2}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid meet"/>`:`<text x="${x+iw/2}" y="${y}" fill="${m.k==='sub'?'#fff':ink}" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="${ih}" text-anchor="middle" dominant-baseline="central" textLength="${iw}" lengthAdjust="spacingAndGlyphs">${esc(txt.value||' ')}</text>`}
- if(B1){const bx=x0+(x1-x0)*.3;s+=`<rect x="${bx-h*.7}" y="${y-h*.72}" width="${h*1.4}" height="${h*1.44}" rx="${h*.3}" fill="#22252b"/><line x1="${bx}" y1="${y-h*.55}" x2="${bx}" y2="${y+h*.55}" stroke="#55595f" stroke-width="1.5"/>`}
+  s+=S.logo?`<image href="${S.logo}" x="${x}" y="${y-ih/2}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid meet"/>`:`<text x="${x+iw/2}" y="${y}" fill="${sub?'#fff':ink}" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="${ih}" text-anchor="middle" dominant-baseline="central" textLength="${iw}" lengthAdjust="spacingAndGlyphs">${esc(txt.value||' ')}</text>`}
  if(B2){const bx=x0+(x1-x0)*.72;s+=`<rect x="${bx-h*1.1}" y="${y-h*.8}" width="${h*2.2}" height="${h*1.6}" rx="${h*.25}" fill="#1c1e22"/><rect x="${bx-h*.2}" y="${y-h*.55}" width="${h*.4}" height="${h*1.1}" fill="#3a3e45"/>`}
  if(label)s+=`<text x="${x0}" y="${y-h/2-10}" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${label}</text>`;return s}
-function hw(x,y,h){const r=Math.max(h,16);const g='url(#mt)';let s=`<rect x="${x-2}" y="${y-h*.62}" width="${r*.7}" height="${h*1.24}" rx="2" fill="${g}" stroke="var(--metal2)"/>`;const cx=x+r*.7;
- if(S.a===0)s+=`<path d="M${cx} ${y} h${r*.5} a${r*.55} ${r*.55} 0 1 1 0 ${r*1.1} h-${r*.25}" fill="none" stroke="var(--metal2)" stroke-width="${r*.22}" stroke-linecap="round"/><path d="M${cx} ${y} h${r*.5} a${r*.55} ${r*.55} 0 1 1 0 ${r*1.1} h-${r*.25}" fill="none" stroke="var(--metal1)" stroke-width="${r*.09}" stroke-linecap="round"/>`;
- if(S.a===1)s+=`<rect x="${cx}" y="${y-r*.35}" width="${r*1.3}" height="${r*.7}" rx="${r*.12}" fill="${g}" stroke="var(--metal2)"/><rect x="${cx+r*1.2}" y="${y-r*.55}" width="${r*.9}" height="${r*1.1}" rx="${r*.2}" fill="${g}" stroke="var(--metal2)"/>`;
- if(S.a===2)s+=`<circle cx="${cx+r*.25}" cy="${y}" r="${r*.28}" fill="${g}" stroke="var(--metal2)"/><path d="M${cx+r*.5} ${y} h${r*.6} a${r*.6} ${r*.6} 0 1 1 -${r*.2} ${r*1.1}" fill="none" stroke="var(--metal2)" stroke-width="${r*.2}" stroke-linecap="round"/>`;
- if(S.a===3)s+=`<circle cx="${cx+r*.8}" cy="${y}" r="${r*.75}" fill="none" stroke="var(--metal2)" stroke-width="${r*.2}"/><circle cx="${cx+r*.8}" cy="${y}" r="${r*.75}" fill="none" stroke="var(--metal1)" stroke-width="${r*.07}"/>`;
+function hw(x,y,h){const r=Math.max(h,16),g='url(#mt)',k=A[S.a]?.shape||'jhook';let s=`<rect x="${x-2}" y="${y-h*.62}" width="${r*.7}" height="${h*1.24}" rx="2" fill="${g}" stroke="var(--metal2)"/>`;const cx=x+r*.7;
+ if(k==='jhook')s+=`<path d="M${cx} ${y} h${r*.5} a${r*.55} ${r*.55} 0 1 1 0 ${r*1.1} h-${r*.25}" fill="none" stroke="var(--metal2)" stroke-width="${r*.22}" stroke-linecap="round"/><path d="M${cx} ${y} h${r*.5} a${r*.55} ${r*.55} 0 1 1 0 ${r*1.1} h-${r*.25}" fill="none" stroke="var(--metal1)" stroke-width="${r*.09}" stroke-linecap="round"/>`;
+ if(k==='bulldog')s+=`<rect x="${cx}" y="${y-r*.35}" width="${r*1.3}" height="${r*.7}" rx="${r*.12}" fill="${g}" stroke="var(--metal2)"/><rect x="${cx+r*1.2}" y="${y-r*.55}" width="${r*.9}" height="${r*1.1}" rx="${r*.2}" fill="${g}" stroke="var(--metal2)"/>`;
+ if(k==='swivel')s+=`<circle cx="${cx+r*.25}" cy="${y}" r="${r*.28}" fill="${g}" stroke="var(--metal2)"/><path d="M${cx+r*.5} ${y} h${r*.6} a${r*.6} ${r*.6} 0 1 1 -${r*.2} ${r*1.1}" fill="none" stroke="var(--metal2)" stroke-width="${r*.2}" stroke-linecap="round"/>`;
+ if(k==='ring')s+=`<circle cx="${cx+r*.8}" cy="${y}" r="${r*.75}" fill="none" stroke="var(--metal2)" stroke-width="${r*.2}"/><circle cx="${cx+r*.8}" cy="${y}" r="${r*.75}" fill="none" stroke="var(--metal1)" stroke-width="${r*.07}"/>`;
  return s}
+const reachOf={jhook:1.15,bulldog:2.05,swivel:1.35,ring:1.55};
+function shade(h,a){const v=parseInt(h.slice(1),16),f=x=>Math.max(0,Math.min(255,Math.round(x*a)));return `rgb(${f(v>>16)},${f(v>>8&255)},${f(v&255)})`}
+function badge(cx,top,bw){const bh=bw*1.45,col=C[S.c][1],x=cx-bw/2;return `<rect x="${x+4}" y="${top+6}" width="${bw}" height="${bh}" rx="8" fill="#000" opacity=".12"/><rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="8" fill="rgba(255,255,255,.55)" stroke="#b9c0cc"/><rect x="${cx-bw*.18}" y="${top+bw*.07}" width="${bw*.36}" height="${bw*.07}" rx="${bw*.035}" fill="var(--zone)" stroke="#b9c0cc"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bh-bw*.3}" rx="4" fill="#fff"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bw*.26}" rx="4" fill="${col}"/><circle cx="${cx}" cy="${top+bw*.72}" r="${bw*.17}" fill="#d5d9e1"/><rect x="${cx-bw*.28}" y="${top+bw*.98}" width="${bw*.56}" height="${bw*.07}" rx="3" fill="#3a3f4a"/><rect x="${cx-bw*.2}" y="${top+bw*1.1}" width="${bw*.4}" height="${bw*.05}" rx="3" fill="#b3b8c3"/>`}
+function seg2(a,b,h,o){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;return `<g transform="translate(${a[0]} ${a[1]}) rotate(${ang})">${strap(0,L,0,h,'',o)}</g>`}
 const svg=$('svg'),fig=$('fig');
-function shade(hex,a){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*a)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
-function badge(cx,top,bw){const bh=bw*1.45,col=C[S.c][1],x=cx-bw/2;return `<g><rect x="${x+4}" y="${top+6}" width="${bw}" height="${bh}" rx="8" fill="#000" opacity=".12"/><rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="8" fill="rgba(255,255,255,.55)" stroke="#b9c0cc"/><rect x="${cx-bw*.18}" y="${top+bw*.07}" width="${bw*.36}" height="${bw*.07}" rx="${bw*.035}" fill="var(--zone)" stroke="#b9c0cc"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bh-bw*.3}" rx="4" fill="#fff"/><rect x="${x+bw*.08}" y="${top+bw*.22}" width="${bw*.84}" height="${bw*.26}" rx="4" fill="${col}"/><circle cx="${cx}" cy="${top+bw*.72}" r="${bw*.17}" fill="#d5d9e1"/><rect x="${cx-bw*.28}" y="${top+bw*.98}" width="${bw*.56}" height="${bw*.07}" rx="3" fill="#3a3f4a"/><rect x="${cx-bw*.2}" y="${top+bw*1.1}" width="${bw*.4}" height="${bw*.05}" rx="3" fill="#b3b8c3"/></g>`}
-function seg2(A,B,h,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ang=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI;return `<g transform="translate(${A[0]} ${A[1]}) rotate(${ang})">${strap(0,L,0,h,'',o)}</g>`}
-function draw(){const w=fig.clientWidth,H=fig.clientHeight;if(!w)return;const wide=w>=560;
- const bw=wide?w*.56:w,bh=wide?H:H*.6;
- const cx=bw/2,k=Math.min(bh/12,bw/11,40),h=Math.max(8,Math.round(W[S.w].in*k));
- const spread=Math.min(bw*.5,bh*.4),top=bh*.09,botY=bh*.5;
- const A=[cx-spread/2,top+h],A2=[cx+spread/2,top+h],B=[cx-h*.55,botY],B2=[cx+h*.55,botY];
- const col=C[S.c][1];
- let s=`<defs>${texture('tx',M[S.m].k,col)}${M.map((m,i)=>texture('tx'+i,m.k,'#5d6b8f')).join('')}<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal1)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>`;
- const arc=`M${A[0]} ${A[1]+2} C${A[0]} ${top-h*1.2} ${A2[0]} ${top-h*1.2} ${A2[0]} ${A2[1]+2}`;
- s+=`<path d="${arc}" fill="none" stroke="${shade(col,.72)}" stroke-width="${h}" stroke-linecap="butt"/>`;
- if(brk.checked)s+=`<rect x="${cx-h*.75}" y="${top-h*.75-h*.62}" width="${h*1.5}" height="${h*1.25}" rx="${h*.3}" fill="#22252b"/><line x1="${cx}" y1="${top-h*1.25}" x2="${cx}" y2="${top-h*.3}" stroke="#55595f" stroke-width="1.5"/>`;
- s+=seg2(A,B,h,{bkl:true})+seg2(B2,A2,h,{});
- const fy=botY+h*.2;s+=`<rect x="${cx-h*.95}" y="${botY-h*.55}" width="${h*1.9}" height="${h*1.15}" rx="3" fill="url(#mt)" stroke="var(--metal2)"/>`;
- const r=Math.max(h,16),reach=[1.15,2.05,1.35,1.55][S.a];
- s+=`<g transform="translate(${cx} ${fy}) rotate(90)">${hw(0,0,h)}</g>`;
- const bwB=Math.min(bw*.28,bh*.2,110);s+=badge(cx,fy+r*.7+reach*r-r*.2,bwB);
+function draw(){if(!CFG)return;const w=fig.clientWidth,H=fig.clientHeight;if(!w)return;const wide=w>=560;
+ const bw=wide?w*.56:w,bh=wide?H:H*.6,cx=bw/2,k=Math.min(bh/12,bw/11,40),h=Math.max(8,Math.round(n(W[S.w]?.inches,.75)*k));
+ const spread=Math.min(bw*.5,bh*.4),top=bh*.09,botY=bh*.5,col=C[S.c][1],sub=M[S.m].texture==='sub';
+ const a1=[cx-spread/2,top+h],a2=[cx+spread/2,top+h],b1=[cx-h*.55,botY],b2=[cx+h*.55,botY];
+ let s=`<defs>${texture('tx',M[S.m].texture,col)}${M.map((m,i)=>texture('tx'+i,m.texture,'#5d6b8f')).join('')}${RB}<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal1)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>`;
+ s+=`<path d="M${a1[0]} ${a1[1]+2} C${a1[0]} ${top-h*1.2} ${a2[0]} ${top-h*1.2} ${a2[0]} ${a2[1]+2}" fill="none" stroke="${sub?'#7a3d6e':shade(col,.72)}" stroke-width="${h}"/>`;
+ if(brk.checked)s+=`<rect x="${cx-h*.75}" y="${top-h*1.37}" width="${h*1.5}" height="${h*1.25}" rx="${h*.3}" fill="#22252b"/><line x1="${cx}" y1="${top-h*1.25}" x2="${cx}" y2="${top-h*.3}" stroke="#55595f" stroke-width="1.5"/>`;
+ s+=seg2(a1,b1,h,{bkl:true})+seg2(b2,a2,h,{});
+ const fy=botY+h*.2,r=Math.max(h,16),reach=reachOf[A[S.a]?.shape]||1.2;
+ s+=`<rect x="${cx-h*.95}" y="${botY-h*.55}" width="${h*1.9}" height="${h*1.15}" rx="3" fill="url(#mt)" stroke="var(--metal2)"/><g transform="translate(${cx} ${fy}) rotate(90)">${hw(0,0,h)}</g>`;
+ s+=badge(cx,fy+r*.7+reach*r-r*.2,Math.min(bw*.28,bh*.2,110));
  if(wide)s+=`<line x1="${bw+8}" y1="16" x2="${bw+8}" y2="${H-16}" stroke="var(--line)"/>`;
- const zx=wide?bw+28:12,zw=wide?w-zx-4:w-24,hz=Math.round(W[S.w].in*Math.min(60,zw/4.2));
- const two=both.checked&&M[S.m].k!=='sub';let zy=wide?48+hz/2:bh+40;
+ const zx=wide?bw+28:12,zw=wide?w-zx-4:w-24,hz=Math.round(n(W[S.w]?.inches,.75)*Math.min(60,zw/4.2)),two=both.checked&&!sub;let zy=wide?48+hz/2:bh+40;
  s+=`<text x="${zx}" y="${zy-hz/2-30}" fill="var(--ink)" font-weight="600" font-size="14" font-family="Inter,sans-serif">Close-up</text>`;
- s+=strap(zx,zx+zw,zy,hz,two?'Front':'Front · back plain'+(M[S.m].k==='sub'?' (sublimated through)':''),{});
+ s+=strap(zx,zx+zw,zy,hz,two?'Front':'Front · back plain'+(sub?' (sublimated through)':''),{});
  if(two){zy+=hz+40;s+=strap(zx,zx+zw,zy,hz,'Back',{})}
- s+=`<text x="${zx}" y="${zy+hz/2+22}" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${esc(M[S.m].l)} · ${W[S.w].l} wide · to scale</text>`;
+ s+=`<text x="${zx}" y="${zy+hz/2+22}" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${esc(M[S.m].name)} · ${esc(W[S.w]?.label)} wide · to scale</text>`;
  let my=wide?Math.max(zy+hz/2+74,H*.5):zy+hz/2+66;
  if(my+M.length*34<H){s+=`<text x="${zx}" y="${my}" fill="var(--ink)" font-weight="600" font-size="14" font-family="Inter,sans-serif">Materials</text>`;my+=22;
-  M.forEach((m,i)=>{const yy=my+i*34,on=i===S.m;s+=`<g data-m="${i}" style="cursor:pointer"><rect x="${zx-6}" y="${yy-4}" width="${zw+6}" height="30" rx="6" fill="${on?'var(--card)':'transparent'}" stroke="${on?'var(--co)':'transparent'}"/>${m.k==='sub'?`<rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="url(#rb)"/>`:`<rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="#5d6b8f"/><rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="url(#tx${i})"/>`}<text x="${zx+76}" y="${yy+15}" fill="var(--ink)" font-size="13" font-family="Inter,sans-serif" font-weight="${on?600:400}">${m.l}</text><text x="${zx+zw-6}" y="${yy+15}" text-anchor="end" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${usd(price(5000,i,S.w,S.a,false,false,false,0))}</text></g>`});
-  s+=`<defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#e4002b"/><stop offset=".3" stop-color="#ef7d00"/><stop offset=".55" stop-color="#1f6b3a"/><stop offset=".8" stop-color="#1f4fd1"/><stop offset="1" stop-color="#5b2a86"/></linearGradient></defs>`;
+  M.forEach((m,i)=>{const yy=my+i*34,on=i===S.m;s+=`<g data-m="${i}" style="cursor:pointer"><rect x="${zx-6}" y="${yy-4}" width="${zw+6}" height="30" rx="6" fill="${on?'var(--card)':'transparent'}" stroke="${on?'var(--co)':'transparent'}"/><rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="${m.texture==='sub'?'url(#rb)':'#5d6b8f'}"/>${m.texture==='sub'?'':`<rect x="${zx}" y="${yy+4}" width="64" height="14" rx="2" fill="url(#tx${i})"/>`}<text x="${zx+76}" y="${yy+15}" fill="var(--ink)" font-size="13" font-family="Inter,sans-serif" font-weight="${on?600:400}">${esc(m.name)}</text><text x="${zx+zw-6}" y="${yy+15}" text-anchor="end" fill="var(--mut)" font-size="13" font-family="Inter,sans-serif">${usd(price(5000,i,S.w,S.a,false,false,false,0))}</text></g>`});
   s+=`<text x="${zx}" y="${my+M.length*34+8}" fill="var(--mut)" font-size="12" font-family="Inter,sans-serif">Base price at 5,000 pcs, before options</text>`}
  svg.innerHTML=s}
 svg.addEventListener('click',e=>{const g=e.target.closest('[data-m]');if(g)setK('m',+g.dataset.m)});
 const ro=new ResizeObserver(draw);ro.observe(fig);
-function heroArt(){const hs=$('heroSvg');const rows=[['#1f4fd1','MADE IN USA'],['#e4002b','NORTHLINE'],['#f7f7f5','ACME CONF 2027'],['#1f6b3a','RUSH 3 DAYS'],['#ef7d00','BLIND SHIP'],['#5b2a86','NORTHLINE']];
- let s=`<defs><pattern id="hr" width="4" height="60" patternUnits="userSpaceOnUse"><rect width="2" height="60" fill="rgba(255,255,255,.08)"/></pattern></defs>`;
- rows.forEach((r,i)=>{const y=40+i*74,ang=i%2?-14:-24,dark=r[0]==='#f7f7f5';const label=(r[1]+'   ·   ').repeat(8);
-  s+=`<g transform="rotate(${ang} 320 ${y})"><rect x="-200" y="${y-24}" width="1100" height="48" fill="${r[0]}"/><rect x="-200" y="${y-24}" width="1100" height="48" fill="url(#hr)"/><text x="-180" y="${y+8}" fill="${dark?'#0b1020':'#fff'}" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">${label}</text></g>`});
- hs.innerHTML=s}
-heroArt();
-function bestSellers(){const items=[{n:'Economy polyester',d:'3/4" screen printed, J-hook',m:0,w:2,a:0,c:'#1f4fd1'},{n:'Full-color dye-sub',d:'3/4" edge to edge color, swivel hook',m:4,w:2,a:2,c:null},{n:'Premium woven',d:'5/8" woven-in logo, bulldog clip',m:3,w:1,a:1,c:'#141416'},{n:'Glossy satin',d:'1" satin over polyester, split ring',m:2,w:3,a:3,c:'#c8102e'}];
- $('bestGrid').innerHTML=items.map((it,i)=>{const h=Math.round(W[it.w].in*40);const fill=it.c?`<rect x="0" y="${60-h/2}" width="400" height="${h}" fill="${it.c}"/><rect x="0" y="${60-h/2}" width="400" height="${h}" fill="url(#b${i})"/>`:`<rect x="0" y="${60-h/2}" width="400" height="${h}" fill="url(#b${i})"/>`;
-  const def=it.c?texture('b'+i,M[it.m].k,it.c):`<linearGradient id="b${i}" x1="0" x2="1"><stop offset="0" stop-color="#e4002b"/><stop offset=".3" stop-color="#ef7d00"/><stop offset=".55" stop-color="#1f6b3a"/><stop offset=".8" stop-color="#1f4fd1"/><stop offset="1" stop-color="#5b2a86"/></linearGradient>`;
-  return `<article class="prod"><div class="pic"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${def}</defs><g transform="rotate(-8 200 60)">${fill}<text x="200" y="${60}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${h*.6}" letter-spacing="1">YOUR LOGO · YOUR LOGO · YOUR LOGO</text></g></svg></div><div class="t"><h3>${it.n}</h3><p>${it.d}</p><span class="from">From ${usd(price(20000,it.m,it.w,it.a,false,false,false,0))} at 20,000 pcs</span><button type="button" data-b="${i}">Configure this →</button></div></article>`}).join('');
- $('bestGrid').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const it=items[+b.dataset.b];setK('m',it.m);setK('w',it.w);setK('a',it.a);if(it.c){const ci=C.findIndex(c=>c[1]===it.c);if(ci>=0)setK('c',ci)}document.getElementById('cfg').scrollIntoView()}}
-bestSellers();
-function upd(){const sub=M[S.m].k==='sub';$('inkF').style.opacity=sub||S.logo?.45:1;
- $('wv').textContent=W[S.w].l;$('cv').textContent=C[S.c][0];$('iv').textContent=I[S.i][0];
- const q=Math.max(250,+qty.value||250),u=unit(q);
- $('uq').textContent=q.toLocaleString('en-US');$('up').textContent=usd(u);$('ut').textContent=usd(u*q);$('ud').textContent='Ships '+(S.t?'in 3 business days':'in 10 business days')+' after proof';
- $('spec').innerHTML=[['Width',W[S.w].l],['Material',M[S.m].l],['Color',C[S.c][0]],['Hardware',A[S.a].l],['Breakaway',brk.checked?'Yes':'No']].map(a=>`<span>${a[0]} <b>${a[1]}</b></span>`).join('');
+function heroArt(){const rows=CFG.hero.straps||[];let s=`<defs><pattern id="hr" width="4" height="60" patternUnits="userSpaceOnUse"><rect width="2" height="60" fill="rgba(255,255,255,.08)"/></pattern></defs>`;
+ rows.forEach((r,i)=>{const y=40+i*(440/Math.max(rows.length,1)),ang=i%2?-14:-24,c=hex(r.color),lite=parseInt(c.slice(1,3),16)+parseInt(c.slice(3,5),16)+parseInt(c.slice(5,7),16)>600;
+  s+=`<g transform="rotate(${ang} 320 ${y})"><rect x="-200" y="${y-24}" width="1100" height="48" fill="${c}"/><rect x="-200" y="${y-24}" width="1100" height="48" fill="url(#hr)"/><text x="-180" y="${y+8}" fill="${lite?'#0b1020':'#fff'}" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">${esc((r.text+'   ·   ').repeat(8))}</text></g>`});
+ $('heroSvg').innerHTML=s}
+function idx(arr,key,val){const i=arr.findIndex(x=>x[key]===val);return i<0?0:i}
+function bestSellers(){const items=CFG.bestSellers||[];
+ $('bestGrid').innerHTML=items.map((it,i)=>{const m=idx(M,'name',it.material),w=idx(W,'label',it.width),a=idx(A,'name',it.hardware),sub=M[m].texture==='sub',c=hex(it.color),h=Math.round(n(W[w].inches,.75)*40);
+  const def=sub?RB.replace('id="rb"',`id="b${i}"`):texture('b'+i,M[m].texture,c);
+  const fill=sub?`<rect x="0" y="${60-h/2}" width="400" height="${h}" fill="url(#b${i})"/>`:`<rect x="0" y="${60-h/2}" width="400" height="${h}" fill="${c}"/><rect x="0" y="${60-h/2}" width="400" height="${h}" fill="url(#b${i})"/>`;
+  return `<article class="prod"><div class="pic"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${def}</defs><g transform="rotate(-8 200 60)">${fill}<text x="200" y="60" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${h*.6}" letter-spacing="1">YOUR LOGO · YOUR LOGO · YOUR LOGO</text></g></svg></div><div class="t"><h3>${esc(it.name)}</h3><p>${esc(it.desc)}</p><span class="from">From ${usd(price(20000,m,w,a,false,false,false,0))} at 20,000 pcs</span><button type="button" data-b="${i}">Configure this →</button></div></article>`}).join('');
+ $('bestGrid').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const it=items[+b.dataset.b];setK('m',idx(M,'name',it.material));setK('w',idx(W,'label',it.width));setK('a',idx(A,'name',it.hardware));const ci=C.findIndex(c=>c[1].toLowerCase()===hex(it.color).toLowerCase());if(ci>=0)setK('c',ci);$('cfg').scrollIntoView()}}
+function upd(){if(!CFG)return;const sub=M[S.m].texture==='sub';$('inkF').style.opacity=sub||S.logo?.45:1;
+ $('wv').textContent=W[S.w]?.label||'';$('cv').textContent=C[S.c][0];$('iv').textContent=I[S.i][0];
+ const q=Math.max(n(P.minQty,1),n(qty.value,1)),u=unit(q);
+ $('uq').textContent=q.toLocaleString('en-US');$('up').textContent=usd(u);$('ut').textContent=usd(u*q);$('ud').textContent=`Ships in ${S.t?n(P.rushDays):n(P.standardDays)} business days after proof`;
+ $('spec').innerHTML=[['Width',W[S.w]?.label],['Material',M[S.m].name],['Color',C[S.c][0]],['Hardware',A[S.a]?.name],['Breakaway',brk.checked?'Yes':'No']].map(a=>`<span>${a[0]} <b>${esc(a[1])}</b></span>`).join('');
  const showR=$('retail').checked;$('rh').hidden=!showR;
- $('tb').innerHTML=Q.map(n=>{const v=unit(n);return `<tr data-q="${n}" class="${n===q?'on':''}"><td>${n.toLocaleString('en-US')}</td><td>${usd(v)}</td>${showR?`<td>${usd(Math.round(v/0.6*100)/100)}</td>`:''}<td>${usd(v*n)}</td></tr>`}).join('');
+ $('tb').innerHTML=(P.quantities||[]).map(x=>{const v=unit(n(x));return `<tr data-q="${n(x)}" class="${n(x)===q?'on':''}"><td>${n(x).toLocaleString('en-US')}</td><td>${usd(v)}</td>${showR?`<td>${usd(retail(v))}</td>`:''}<td>${usd(v*n(x))}</td></tr>`}).join('');
  draw()}
 $('tb').onclick=e=>{const tr=e.target.closest('tr');if(tr){qty.value=tr.dataset.q;upd()}};
 [brk,bkl,both,qty,txt,$('retail')].forEach(el=>el.addEventListener('input',upd));
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{S.logoAR=(im.naturalWidth||3)/(im.naturalHeight||1);S.logo=rd.result;txt.disabled=true;$('clr').hidden=false;upd()};im.src=rd.result};rd.readAsDataURL(f)};
 $('clr').onclick=()=>{S.logo=null;txt.disabled=false;$('file').value='';$('clr').hidden=true;upd()};
-$('go').onclick=()=>{document.getElementById('quote').scrollIntoView();$('qn').focus({preventScroll:true})};
-$('qf').addEventListener('submit',e=>{e.preventDefault();const ok=$('qok');ok.hidden=false;ok.textContent=`Thanks, ${$('qn').value}. In the live site this request would go to the sales team with your configuration (${W[S.w].l} ${M[S.m].l}, ${Math.max(250,+qty.value).toLocaleString('en-US')} pcs). This prototype doesn't send anything.`});
-upd();
+$('go').onclick=()=>{$('quote').scrollIntoView();$('qn').focus({preventScroll:true})};
+$('qf').addEventListener('submit',e=>{e.preventDefault();const ok=$('qok');ok.hidden=false;ok.textContent=`Thanks, ${$('qn').value}. In the live site this request would go to the sales team with your configuration (${W[S.w]?.label} ${M[S.m].name}, ${n(qty.value).toLocaleString('en-US')} pcs). This prototype doesn't send anything.`});
+$('dropDraft').onclick=async()=>{$('draft').hidden=true;try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)init(await r.json())}catch(e){}};
+load().then(c=>{if(c)init(c)});
 }
 </script>
-
+</body>
 </html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site admin</title>
+<meta name="claude:search" content="Admin dashboard for a lanyard supplier website. The owner edits the company name, brand colors, page text, prices per material, width and hardware, volume discounts, strap and imprint colors, best sellers and contact details in grouped forms with editable tables. Changes save as a draft shown on the site, and the settings can be copied or downloaded as a JSON file to publish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--p:#1240e0;--night:#0b1020;--bg:light-dark(#f5f6fa,#0a0d18);--card:light-dark(#fff,#121730);--ink:light-dark(#0b0b0f,#eef0f8);--mut:light-dark(#5a6072,#a3a9bd);--line:light-dark(#dfe2ea,#262b3d);--zone:light-dark(#eef2ff,#182046);--ok:light-dark(#0f7a3a,#4ccf83);--warn:light-dark(#9a5b00,#ffc35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--night);color:#fff;padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.top h1{font-size:19px;margin-right:auto;display:flex;gap:10px;align-items:center}
+.top h1 small{font:500 13px Inter,sans-serif;color:#a9b1cc}
+.status{font-size:13px;color:#a9b1cc;white-space:nowrap}
+.status.dirty{color:#ffd84d}
+.tb{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #ffffff33;background:transparent;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.tb:hover{border-color:#fff}
+.tb.pri{background:var(--p);border-color:var(--p)}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 64px}
+.side{position:sticky;top:76px;align-self:start;display:grid;gap:2px}
+.side a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500}
+.side a:hover{background:var(--zone)}
+.side a.on{background:var(--p);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;scroll-margin-top:84px}
+.card h2{font-size:22px;margin-bottom:4px}
+.card>p.d{margin:0 0 18px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 18px}
+.fld{display:grid;gap:6px}
+.fld.wide{grid-column:1/-1}
+.fld label{font-weight:600;font-size:13px}
+.fld small{color:var(--mut);font-size:12px}
+input,textarea,select{font:16px Inter,sans-serif;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+.clr{display:flex;gap:8px;align-items:center}
+.clr input[type=color]{width:44px;height:40px;padding:2px;flex:none;cursor:pointer}
+.clr input[type=text]{font-family:ui-monospace,monospace;text-transform:lowercase}
+h3.lt{font:600 15px Inter,sans-serif;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--mut);font-weight:600;background:var(--zone);white-space:nowrap}
+td input,td select{padding:7px 9px;min-width:90px}
+td input[type=number]{min-width:84px}
+td.act{width:1%;white-space:nowrap}
+.ib{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;min-width:34px;height:34px;cursor:pointer;font-size:15px}
+.ib:hover{border-color:var(--p)}
+.add{font:600 14px Inter,sans-serif;color:var(--p);background:none;border:1px dashed var(--p);border-radius:6px;padding:7px 12px;cursor:pointer}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:30}
+.pub{background:var(--zone);border-radius:10px;padding:14px 16px;font-size:14px;margin-top:12px}
+.pub ol{margin:6px 0 0;padding-left:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--p)}
+.btn.danger{color:#c8102e}
+.preview{font-size:13px;color:var(--mut);margin-top:6px}
+@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;flex-wrap:wrap;gap:4px}.side a{padding:6px 10px;font-size:14px}}
+</style>
+<div class="top">
+ <h1><svg width="26" height="20" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="#e4002b"/></svg><span id="aname">Admin</span> <small>Site settings</small></h1>
+ <span class="status" id="status">Loading…</span>
+ <a class="tb pri" href="index.html">Preview site</a>
+ <button class="tb" type="button" id="copy">Copy settings</button>
+ <button class="tb" type="button" id="dl">Download config.json</button>
+</div>
+<div class="shell">
+ <nav class="side" id="side"></nav>
+ <main id="main"></main>
+</div>
+<div class="msg" id="msg" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='nlp-draft';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const set=(o,p,v)=>{const k=p.split('.'),last=k.pop();k.reduce((a,x)=>a[x]??={},o)[last]=v};
+const TEX=[['rib','Ribbed (polyester)'],['fine','Fine lines (nylon)'],['gloss','Glossy (satin)'],['weave','Woven'],['sub','Full color (dye-sub)']];
+const SHAPES=[['jhook','J-hook'],['bulldog','Bulldog clip'],['swivel','Swivel hook'],['ring','Split ring']];
+let CFG=null,PUB=null;
+
+const SECTIONS=[
+ {id:'brand',title:'Brand and contact',d:'Company name, the three site colors, and how distributors reach you.',fields:[
+  ['brand.name','Company name','text'],['brand.email','Email','text'],['brand.phone','Phone','text'],
+  ['brand.primary','Main color','color','Buttons, links, highlights'],['brand.dark','Dark color','color','Menu, hero, footer'],['brand.accent','Accent color','color','Made in USA marks'],
+  ['brand.asi','ASI number','text'],['brand.ppai','PPAI number','text'],['brand.sage','SAGE number','text'],
+  ['brand.footer','Footer description','textarea',null,true]]},
+ {id:'hero',title:'Home page top',d:'The first screen visitors see.',fields:[
+  ['hero.title','Headline','textarea',null,true],['hero.lead','Intro text','textarea',null,true],['hero.cta1','Main button','text'],['hero.cta2','Second button','text']],
+  lists:[['hero.trust','Trust points','strings',[['','Text','text']]],['hero.straps','Decorative straps',null,[['color','Color','color'],['text','Printed text','text']]]]},
+ {id:'pricing',title:'Prices',d:'Price per piece = (material + width) × volume multiplier + attachment + options. Rush multiplies the total. Orders under the setup limit add the setup fee.',fields:[
+  ['pricing.setupFee','Setup fee ($)','number'],['pricing.setupUnder','Setup charged under (pcs)','number'],['pricing.minQty','Minimum order (pcs)','number'],
+  ['pricing.rushMult','Rush price multiplier','number','1.22 = 22% more'],['pricing.standardDays','Standard turnaround (days)','number'],['pricing.rushDays','Rush turnaround (days)','number'],
+  ['pricing.breakaway','Breakaway ($/pc)','number'],['pricing.buckle','Buckle ($/pc)','number'],['pricing.bothSides','Print both sides ($/pc)','number'],
+  ['pricing.retailMargin','Suggested retail margin (%)','number','Distributor margin used for the retail column'],['pricing.quantities','Price table quantities','csv','Comma separated, e.g. 500, 1000, 5000']],
+  lists:[['pricing.materials','Materials',null,[['name','Name','text'],['base','Base price ($/pc)','number'],['texture','Look in preview','select',TEX]]],
+   ['pricing.widths','Widths',null,[['label','Label','text'],['inches','Width (inches)','number'],['add','Extra ($/pc)','number']]],
+   ['pricing.hardware','Attachments',null,[['name','Name','text'],['add','Extra ($/pc)','number'],['shape','Drawing','select',SHAPES]]],
+   ['pricing.tiers','Volume discounts',null,[['min','From quantity','number'],['mult','Price multiplier','number']]]]},
+ {id:'colors',title:'Colors offered',d:'The swatches customers can pick in the configurator.',
+  lists:[['colors.strap','Strap colors',null,[['name','Name','text'],['hex','Color','color']]],['colors.imprint','Imprint colors',null,[['name','Name','text'],['hex','Color','color']]]]},
+ {id:'products',title:'Best sellers',d:'Product cards on the home page. Material, width and attachment must match names above.',
+  lists:[['bestSellers','Products',null,[['name','Name','text'],['desc','Description','text'],['material','Material','from','pricing.materials:name'],['width','Width','from','pricing.widths:label'],['hardware','Attachment','from','pricing.hardware:name'],['color','Color','color']]]]},
+ {id:'content',title:'Page sections',d:'Titles and text of the other sections.',fields:[
+  ['configurator.title','Configurator title','text'],['configurator.subtitle','Configurator subtitle','text'],['configurator.defaultText','Sample imprint text','text'],['configurator.defaultQty','Starting quantity','number'],
+  ['usa.title','Made in USA title','text'],['steps.title','How it works title','text'],['samples.title','Samples title','text'],['samples.text','Samples text','textarea',null,true]],
+  lists:[['usa.stats','Made in USA figures',null,[['value','Big figure','text'],['text','Text','text']]],['steps.items','How it works steps',null,[['title','Title','text'],['text','Text','text']]]]},
+ {id:'publish',title:'Publish changes'}
+];
+
+function fieldHTML([path,label,type,hint,wide]){const v=get(CFG,path),id='f_'+path.replace(/\./g,'_');
+ let input;
+ if(type==='textarea')input=`<textarea id="${id}" data-p="${path}">${esc(v)}</textarea>`;
+ else if(type==='color')input=`<div class="clr"><input type="color" data-p="${path}" value="${esc(v)}" aria-label="${esc(label)} picker"><input type="text" id="${id}" data-p="${path}" value="${esc(v)}" maxlength="7"></div>`;
+ else if(type==='csv')input=`<input type="text" id="${id}" data-p="${path}" data-csv value="${esc((v||[]).join(', '))}">`;
+ else input=`<input type="${type==='number'?'number':'text'}" ${type==='number'?'step="any"':''} id="${id}" data-p="${path}" value="${esc(v)}">`;
+ return `<div class="fld${wide?' wide':''}"><label for="${id}">${esc(label)}</label>${input}${hint?`<small>${esc(hint)}</small>`:''}</div>`}
+
+function cellHTML(path,i,col,val){const [key,label,type,opt]=col,dp=`${path}|${i}|${key}`;
+ if(type==='color')return `<div class="clr"><input type="color" data-l="${dp}" value="${esc(val)}" aria-label="${esc(label)}"><input type="text" data-l="${dp}" value="${esc(val)}" maxlength="7" aria-label="${esc(label)} code" style="min-width:90px"></div>`;
+ if(type==='select')return `<select data-l="${dp}" aria-label="${esc(label)}">${opt.map(o=>`<option value="${o[0]}"${o[0]===val?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+ if(type==='from'){const [src,k]=opt.split(':'),names=(get(CFG,src)||[]).map(x=>x[k]);if(!names.includes(val))names.unshift(val);return `<select data-l="${dp}" aria-label="${esc(label)}">${names.map(x=>`<option${x===val?' selected':''}>${esc(x)}</option>`).join('')}</select>`}
+ return `<input type="${type==='number'?'number':'text'}" ${type==='number'?'step="any"':''} data-l="${dp}" value="${esc(val)}" aria-label="${esc(label)}">`}
+
+function listHTML([path,title,kind,cols]){const arr=get(CFG,path)||[];
+ const rows=arr.map((item,i)=>`<tr>${cols.map(c=>`<td>${cellHTML(path,i,c,kind==='strings'?item:item[c[0]])}</td>`).join('')}<td class="act"><button class="ib" type="button" data-up="${path}|${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button> <button class="ib" type="button" data-del="${path}|${i}" aria-label="Remove row">✕</button></td></tr>`).join('');
+ return `<h3 class="lt">${esc(title)} <button class="add" type="button" data-add="${path}">+ Add</button></h3><div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}<th></th></tr></thead><tbody>${rows||`<tr><td colspan="${cols.length+1}" style="color:var(--mut)">No rows yet.</td></tr>`}</tbody></table></div>`}
+
+const LISTS={};SECTIONS.forEach(s=>(s.lists||[]).forEach(l=>LISTS[l[0]]=l));
+function render(){const y=scrollY;
+ $('side').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}" data-s="${s.id}">${esc(s.title)}</a>`).join('');
+ $('main').innerHTML=SECTIONS.map(s=>s.id==='publish'?publishHTML():`<section class="card" id="${s.id}"><h2>${esc(s.title)}</h2><p class="d">${esc(s.d)}</p>${s.fields?`<div class="grid">${s.fields.map(fieldHTML).join('')}</div>`:''}${(s.lists||[]).map(listHTML).join('')}${s.id==='pricing'?'<p class="preview" id="pv"></p>':''}</section>`).join('');
+ $('aname').textContent=CFG.brand?.name||'Admin';previewPrice();scrollTo(0,y)}
+
+function publishHTML(){return `<section class="card" id="publish"><h2>Publish changes</h2><p class="d">Your edits are saved in this browser as a draft. Preview site shows the draft to you only. To make them live for everyone, replace the site's config.json with your settings.</p>
+ <div class="pub"><b>To publish on GitHub</b><ol><li>Click <b>Download config.json</b> above, or <b>Copy settings</b> if downloads are blocked.</li><li>In the GitHub repository, open <b>config.json</b>, click the pencil to edit, replace everything with your settings and click <b>Commit changes</b>.</li><li>The site updates in about a minute.</li></ol></div>
+ <div class="row"><button class="btn" type="button" id="imp">Paste settings…</button><button class="btn danger" type="button" id="reset">Discard draft</button></div>
+ <div id="impBox" hidden style="margin-top:12px"><textarea id="impTxt" placeholder="Paste the contents of a config.json file" style="min-height:140px;font-family:ui-monospace,monospace;font-size:13px"></textarea><div class="row"><button class="btn" type="button" id="impGo">Load these settings</button></div></div>
+ <div id="confirmReset" hidden class="pub" style="margin-top:12px">Discard all unpublished changes and go back to the published settings? <div class="row"><button class="btn danger" type="button" id="resetYes">Discard draft</button><button class="btn" type="button" id="resetNo">Keep editing</button></div></div></section>`}
+
+function previewPrice(){const el=$('pv');if(!el)return;const P=CFG.pricing,m=P.materials[0],w=P.widths[Math.min(2,P.widths.length-1)],a=P.hardware[0];if(!m||!w||!a){el.textContent='';return}
+ const t=[...P.tiers].sort((x,y)=>y.min-x.min).find(x=>5000>=+x.min),mult=t?+t.mult:1,p=((+m.base)+(+w.add))*mult+(+a.add)+(+P.breakaway);
+ el.textContent=`Check: ${w.label} ${m.name} with ${a.name} and breakaway, 5,000 pcs = $${p.toFixed(3)} per piece, suggested retail $${(p/(1-(+P.retailMargin)/100)).toFixed(2)}.`}
+
+let saveT;
+function dirty(){$('status').textContent='Saving draft…';$('status').classList.add('dirty');clearTimeout(saveT);saveT=setTimeout(save,300)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(CFG));const same=JSON.stringify(CFG)===JSON.stringify(PUB);$('status').textContent=same?'No unpublished changes':'Draft saved · not published yet';$('status').classList.toggle('dirty',!same);if(same)localStorage.removeItem(KEY)}catch(e){$('status').textContent='Could not save in this browser'}}
+function toast(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>m.hidden=true,2600)}
+const num=v=>v===''?0:(Number.isFinite(+v)?+v:v);
+
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.p){const path=t.dataset.p,f=SECTIONS.flatMap(s=>s.fields||[]).find(x=>x[0]===path),type=f?.[2];
+  let v=t.value;if(type==='number')v=num(v);if('csv' in t.dataset)v=v.split(',').map(x=>+x.trim()).filter(x=>x>0);
+  set(CFG,path,v);if(type==='color')t.closest('.clr').querySelectorAll('input').forEach(x=>{if(x!==t&&/^#[0-9a-f]{6}$/i.test(v))x.value=v});
+  if(path==='brand.name')$('aname').textContent=v;previewPrice();dirty()}
+ if(t.dataset.l){const [path,i,key]=t.dataset.l.split('|'),def=LISTS[path],col=def[3].find(c=>c[0]===key),arr=get(CFG,path);
+  let v=t.value;if(col[2]==='number')v=num(v);
+  if(def[2]==='strings')arr[+i]=v;else arr[+i][key]=v;
+  if(col[2]==='color')t.closest('.clr').querySelectorAll('input').forEach(x=>{if(x!==t&&/^#[0-9a-f]{6}$/i.test(v))x.value=v});
+  previewPrice();dirty()}});
+document.addEventListener('change',e=>{if(e.target.dataset.l&&/pricing\.(materials|widths|hardware)/.test(e.target.dataset.l)&&e.target.closest('td'))render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.add){const def=LISTS[d.add],arr=get(CFG,d.add);if(def[2]==='strings')arr.push('New point');else{const o={};def[3].forEach(c=>o[c[0]]=c[2]==='number'?0:c[2]==='color'?'#1240e0':c[2]==='select'?c[3][0][0]:c[2]==='from'?(get(CFG,c[3].split(':')[0])[0]?.[c[3].split(':')[1]]||''):'');arr.push(o)}render();dirty()}
+ if(d.del){const [p,i]=d.del.split('|');get(CFG,p).splice(+i,1);render();dirty()}
+ if(d.up){const [p,i]=d.up.split('|'),a=get(CFG,p),k=+i;[a[k-1],a[k]]=[a[k],a[k-1]];render();dirty()}
+ if(d.s){document.querySelectorAll('.side a').forEach(x=>x.classList.toggle('on',x===b))}
+ if(b.id==='imp')$('impBox').hidden=!$('impBox').hidden;
+ if(b.id==='impGo'){try{const c=JSON.parse($('impTxt').value);if(!c.brand||!c.pricing)throw 0;CFG=c;render();dirty();toast('Settings loaded')}catch(err){toast('That text is not a valid settings file')}}
+ if(b.id==='reset')$('confirmReset').hidden=false;
+ if(b.id==='resetNo')$('confirmReset').hidden=true;
+ if(b.id==='resetYes'){CFG=structuredClone(PUB);try{localStorage.removeItem(KEY)}catch(err){}render();save();toast('Draft discarded')}});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(CFG,null,2));toast('Settings copied. Paste them into config.json on GitHub.')}catch(e){toast('Copy was blocked by the browser')}};
+$('dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(CFG,null,2)],{type:'application/json'}));a.download='config.json';document.body.appendChild(a);a.click();a.remove();toast('config.json downloaded. If nothing downloaded, use Copy settings.')}catch(e){toast('Download blocked here. Use Copy settings.')}};
+
+(async()=>{try{const r=await fetch('config.json',{cache:'no-store'});PUB=await r.json()}catch(e){PUB=null}
+ let draft=null;try{const d=localStorage.getItem(KEY);if(d)draft=JSON.parse(d)}catch(e){}
+ if(!PUB&&!draft){$('main').innerHTML='<section class="card"><h2>Settings not found</h2><p class="d">config.json could not be loaded. Open the admin from a web server or GitHub Pages.</p></section>';$('status').textContent='';return}
+ PUB=PUB||draft;CFG=structuredClone(draft||PUB);render();save()})();
+}
+</script>
+</body>
+</html>
