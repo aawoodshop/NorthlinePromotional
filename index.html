@@ -33,7 +33,6 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .navcta{font:600 14px Inter,sans-serif;color:#fff;background:var(--p);padding:9px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){.links{display:none}}
 </style>
-<div class="draft" id="draft" hidden><span>You're seeing your unpublished draft from the admin panel.</span><a href="admin.html">Open admin</a><button type="button" id="dropDraft">Show published version</button></div>
 <nav class="band"><div class="wrap">
   <a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="var(--co)" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="var(--red)"/></svg><span class="bn"></span></a>
   <span class="links"><a href="#cfg">Configure</a><a href="#best">Best sellers</a><a href="#usa">Made in USA</a><a href="#how">How it works</a></span>
@@ -251,7 +250,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;d
 <footer class="band"><div class="wrap">
  <div><a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="var(--co)" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="var(--red)"/></svg><span class="bn"></span></a><p style="margin:0;max-width:34ch" data-t="brand.footer"></p></div>
  <div><h4>Products</h4><a href="#cfg">Configurator</a><a href="#best">Best sellers</a><a href="#quote">Samples</a></div>
- <div><h4>Company</h4><a href="#usa">Made in USA</a><a href="#how">How it works</a><a href="admin.html">Admin</a></div>
+ <div><h4>Company</h4><a href="#usa">Made in USA</a><a href="#how">How it works</a><a href="login.html">Admin login</a></div>
  <div><h4>Industry</h4><div id="ids"></div></div>
  <div class="legal"><span>Sample company and figures for this prototype</span><span>Blind shipping · PromoStandards coming soon</span></div>
 </div></footer>
@@ -259,7 +258,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;d
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='nlp-draft';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=s=>/^#[0-9a-f]{6}$/i.test(s||'')?s:'#888888';
 const n=(v,d=0)=>Number.isFinite(+v)?+v:d;
@@ -267,8 +265,9 @@ const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 let CFG,P,S,M,W,A,C,I,T;
 const usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:v<10?2:0,maximumFractionDigits:v<10?2:0});
 
-async function load(){let draft=null;try{const d=localStorage.getItem(KEY);if(d)draft=JSON.parse(d)}catch(e){}
- if(draft){$('draft').hidden=false;return draft}
+const SB='https://fwekdarwlqhgwfxiohyi.supabase.co/rest/v1/site_config?id=eq.orlandolanyards&select=data',SBK='sb_publishable_soXph-XTPnEWvDRrRj4Q4w_y5DTnIPo';
+async function load(){
+ try{const r=await fetch(SB,{headers:{apikey:SBK},cache:'no-store'});if(r.ok){const j=await r.json();if(j[0]?.data?.brand)return j[0].data}}catch(e){}
  try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
  document.body.insertAdjacentHTML('afterbegin','<div class="draft">Settings file config.json could not be loaded. Open this site from a web server or GitHub Pages.</div>');return null}
 
@@ -377,7 +376,6 @@ $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileR
 $('clr').onclick=()=>{S.logo=null;txt.disabled=false;$('file').value='';$('clr').hidden=true;upd()};
 $('go').onclick=()=>{$('quote').scrollIntoView();$('qn').focus({preventScroll:true})};
 $('qf').addEventListener('submit',e=>{e.preventDefault();const ok=$('qok');ok.hidden=false;ok.textContent=`Thanks, ${$('qn').value}. In the live site this request would go to the sales team with your configuration (${W[S.w]?.label} ${M[S.m].name}, ${n(qty.value).toLocaleString('en-US')} pcs). This prototype doesn't send anything.`});
-$('dropDraft').onclick=async()=>{$('draft').hidden=true;try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)init(await r.json())}catch(e){}};
 window.olChatContext=()=>CFG?{material:M[S.m].name,width:W[S.w]?.label,color:C[S.c][0],imprint:I[S.i][0],hardware:A[S.a]?.name,breakaway:brk.checked,buckle:bkl.checked,bothSides:both.checked,turnaround:T[S.t].l,qty:n(qty.value),unitPrice:unit(n(qty.value)),logoUploaded:!!S.logo}:{};
 load().then(c=>{if(c)init(c)});
 }

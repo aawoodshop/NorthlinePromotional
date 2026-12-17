@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site admin</title>
-<meta name="claude:search" content="Admin dashboard for a lanyard supplier website. The owner edits the company name, brand colors, page text, prices per material, width and hardware, volume discounts, strap and imprint colors, best sellers and contact details in grouped forms with editable tables. Changes save as a draft shown on the site, and the settings can be copied or downloaded as a JSON file to publish.">
+<meta name="claude:search" content="Admin dashboard for a lanyard supplier website. The owner edits the company name, brand colors, page text, prices per material, width and hardware, volume discounts, strap and imprint colors, best sellers and contact details in grouped forms with editable tables. Changes go live on the site when saved, and the settings can be copied or downloaded as a backup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +26,9 @@ h1,h2{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-he
 .tb{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #ffffff33;background:transparent;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
 .tb:hover{border-color:#fff}
 .tb.pri{background:var(--p);border-color:var(--p)}
+.tb:disabled{opacity:.55;cursor:default}
+.old{background:#fff4cc;color:#4a3a00;border-radius:10px;padding:12px 16px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.old .btn{min-height:34px}
 .shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 64px}
 .side{position:sticky;top:76px;align-self:start;display:grid;gap:2px}
 .side a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500}
@@ -71,9 +74,9 @@ td.act{width:1%;white-space:nowrap}
  <h1><svg width="26" height="20" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 2 L15 18 L27 2" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="#e4002b"/></svg><span id="aname">Admin</span> <small>Site settings</small></h1>
  <span class="status" id="status">Loading…</span>
  <a class="tb" href="inbox.html">Chat inbox</a>
- <a class="tb pri" href="index.html">Preview site</a>
- <button class="tb" type="button" id="copy">Copy settings</button>
- <button class="tb" type="button" id="dl">Download config.json</button>
+ <a class="tb" href="index.html" target="_blank" rel="noopener">View site</a>
+ <button class="tb pri" type="button" id="saveBtn" disabled>Save changes</button>
+ <a class="tb" href="/api/logout">Log out</a>
 </div>
 <div class="shell">
  <nav class="side" id="side"></nav>
@@ -118,7 +121,7 @@ const SECTIONS=[
   ['configurator.title','Configurator title','text'],['configurator.subtitle','Configurator subtitle','text'],['configurator.defaultText','Sample imprint text','text'],['configurator.defaultQty','Starting quantity','number'],
   ['usa.title','Made in USA title','text'],['steps.title','How it works title','text'],['samples.title','Samples title','text'],['samples.text','Samples text','textarea',null,true]],
   lists:[['usa.stats','Made in USA figures',null,[['value','Big figure','text'],['text','Text','text']]],['steps.items','How it works steps',null,[['title','Title','text'],['text','Text','text']]]]},
- {id:'publish',title:'Publish changes'}
+ {id:'publish',title:'Backup'}
 ];
 
 function fieldHTML([path,label,type,hint,wide]){const v=get(CFG,path),id='f_'+path.replace(/\./g,'_');
@@ -145,19 +148,24 @@ function render(){const y=scrollY;
  $('main').innerHTML=SECTIONS.map(s=>s.id==='publish'?publishHTML():`<section class="card" id="${s.id}"><h2>${esc(s.title)}</h2><p class="d">${esc(s.d)}</p>${s.fields?`<div class="grid">${s.fields.map(fieldHTML).join('')}</div>`:''}${(s.lists||[]).map(listHTML).join('')}${s.id==='pricing'?'<p class="preview" id="pv"></p>':''}</section>`).join('');
  $('aname').textContent=CFG.brand?.name||'Admin';previewPrice();scrollTo(0,y)}
 
-function publishHTML(){return `<section class="card" id="publish"><h2>Publish changes</h2><p class="d">Your edits are saved in this browser as a draft. Preview site shows the draft to you only. To make them live for everyone, replace the site's config.json with your settings.</p>
- <div class="pub"><b>To publish on GitHub</b><ol><li>Click <b>Download config.json</b> above, or <b>Copy settings</b> if downloads are blocked.</li><li>In the GitHub repository, open <b>config.json</b>, click the pencil to edit, replace everything with your settings and click <b>Commit changes</b>.</li><li>The site updates in about a minute.</li></ol></div>
- <div class="row"><button class="btn" type="button" id="imp">Paste settings…</button><button class="btn danger" type="button" id="reset">Discard draft</button></div>
- <div id="impBox" hidden style="margin-top:12px"><textarea id="impTxt" placeholder="Paste the contents of a config.json file" style="min-height:140px;font-family:ui-monospace,monospace;font-size:13px"></textarea><div class="row"><button class="btn" type="button" id="impGo">Load these settings</button></div></div>
- <div id="confirmReset" hidden class="pub" style="margin-top:12px">Discard all unpublished changes and go back to the published settings? <div class="row"><button class="btn danger" type="button" id="resetYes">Discard draft</button><button class="btn" type="button" id="resetNo">Keep editing</button></div></div></section>`}
+function publishHTML(){return `<section class="card" id="publish"><h2>Backup</h2><p class="d">Changes go live on the site as soon as you click Save changes. Keep a copy of your settings here, or load one back.</p>
+ <div class="row"><button class="btn" type="button" id="copy">Copy settings</button><button class="btn" type="button" id="dl">Download settings file</button><button class="btn" type="button" id="imp">Paste settings…</button><button class="btn danger" type="button" id="reset">Undo unsaved changes</button></div>
+ <div id="impBox" hidden style="margin-top:12px"><textarea id="impTxt" placeholder="Paste a settings file (config.json)" style="min-height:140px;font-family:ui-monospace,monospace;font-size:13px"></textarea><div class="row"><button class="btn" type="button" id="impGo">Load these settings</button></div></div>
+ <div id="confirmReset" hidden class="pub" style="margin-top:12px">Undo every change since the last save? <div class="row"><button class="btn danger" type="button" id="resetYes">Undo changes</button><button class="btn" type="button" id="resetNo">Keep editing</button></div></div></section>`}
 
 function previewPrice(){const el=$('pv');if(!el)return;const P=CFG.pricing,m=P.materials[0],w=P.widths[Math.min(2,P.widths.length-1)],a=P.hardware[0];if(!m||!w||!a){el.textContent='';return}
  const t=[...P.tiers].sort((x,y)=>y.min-x.min).find(x=>5000>=+x.min),mult=t?+t.mult:1,p=((+m.base)+(+w.add))*mult+(+a.add)+(+P.breakaway);
  el.textContent=`Check: ${w.label} ${m.name} with ${a.name} and breakaway, 5,000 pcs = $${p.toFixed(3)} per piece, suggested retail $${(p/(1-(+P.retailMargin)/100)).toFixed(2)}.`}
 
-let saveT;
-function dirty(){$('status').textContent='Saving draft…';$('status').classList.add('dirty');clearTimeout(saveT);saveT=setTimeout(save,300)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(CFG));const same=JSON.stringify(CFG)===JSON.stringify(PUB);$('status').textContent=same?'No unpublished changes':'Draft saved · not published yet';$('status').classList.toggle('dirty',!same);if(same)localStorage.removeItem(KEY)}catch(e){$('status').textContent='Could not save in this browser'}}
+const changed=()=>JSON.stringify(CFG)!==JSON.stringify(PUB);
+function dirty(){const c=changed();$('status').textContent=c?'Unsaved changes':'All changes saved';$('status').classList.toggle('dirty',c);$('saveBtn').disabled=!c}
+async function saveNow(){if(!changed())return;const b=$('saveBtn');b.disabled=true;b.textContent='Saving…';
+ try{const r=await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(CFG)});const d=await r.json().catch(()=>({}));
+  if(r.status===401){toast('Your session ended. Sign in on the new tab, then click Save changes again.');window.open('/login.html?next=/admin.html','_blank')}
+  else if(!r.ok)toast(d.error||'Could not save. Try again.');
+  else{PUB=structuredClone(CFG);toast('Saved. The site is updated.')}}
+ catch(e){toast('Could not reach the server. Try again.')}
+ b.textContent='Save changes';dirty()}
 function toast(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>m.hidden=true,2600)}
 const num=v=>v===''?0:(Number.isFinite(+v)?+v:v);
 
@@ -181,14 +189,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(b.id==='impGo'){try{const c=JSON.parse($('impTxt').value);if(!c.brand||!c.pricing)throw 0;CFG=c;render();dirty();toast('Settings loaded')}catch(err){toast('That text is not a valid settings file')}}
  if(b.id==='reset')$('confirmReset').hidden=false;
  if(b.id==='resetNo')$('confirmReset').hidden=true;
- if(b.id==='resetYes'){CFG=structuredClone(PUB);try{localStorage.removeItem(KEY)}catch(err){}render();save();toast('Draft discarded')}});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(CFG,null,2));toast('Settings copied. Paste them into config.json on GitHub.')}catch(e){toast('Copy was blocked by the browser')}};
-$('dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(CFG,null,2)],{type:'application/json'}));a.download='config.json';document.body.appendChild(a);a.click();a.remove();toast('config.json downloaded. If nothing downloaded, use Copy settings.')}catch(e){toast('Download blocked here. Use Copy settings.')}};
-
-(async()=>{try{const r=await fetch('config.json',{cache:'no-store'});PUB=await r.json()}catch(e){PUB=null}
- let draft=null;try{const d=localStorage.getItem(KEY);if(d)draft=JSON.parse(d)}catch(e){}
- if(!PUB&&!draft){$('main').innerHTML='<section class="card"><h2>Settings not found</h2><p class="d">config.json could not be loaded. Open the admin from a web server or GitHub Pages.</p></section>';$('status').textContent='';return}
- PUB=PUB||draft;CFG=structuredClone(draft||PUB);render();save()})();
+ if(b.id==='resetYes'){CFG=structuredClone(PUB);render();dirty();toast('Changes undone')}
+ if(b.id==='copy')(async()=>{try{await navigator.clipboard.writeText(JSON.stringify(CFG,null,2));toast('Settings copied')}catch(err){toast('Copy was blocked by the browser')}})();
+ if(b.id==='dl'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(CFG,null,2)],{type:'application/json'}));a.download='orlandolanyards-settings.json';document.body.appendChild(a);a.click();a.remove();toast('Settings file downloaded')}catch(err){toast('Download blocked here. Use Copy settings.')}}
+ if(b.id==='oldLoad'){CFG=structuredClone(OLD);try{localStorage.removeItem(KEY)}catch(err){}render();dirty();toast('Loaded. Review and click Save changes.')}
+ if(b.id==='oldDrop'){try{localStorage.removeItem(KEY)}catch(err){}b.closest('.old').remove()}});
+$('saveBtn').onclick=saveNow;
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveNow()}});
+addEventListener('beforeunload',e=>{if(CFG&&changed()){e.preventDefault();e.returnValue=''}});
+let OLD=null;
+(async()=>{
+ try{const r=await fetch('https://fwekdarwlqhgwfxiohyi.supabase.co/rest/v1/site_config?id=eq.orlandolanyards&select=data',{headers:{apikey:'sb_publishable_soXph-XTPnEWvDRrRj4Q4w_y5DTnIPo'},cache:'no-store'});const j=await r.json();if(j[0]?.data?.brand)PUB=j[0].data}catch(e){}
+ if(!PUB){try{const r=await fetch('config.json',{cache:'no-store'});PUB=await r.json()}catch(e){}}
+ if(!PUB){$('main').innerHTML='<section class="card"><h2>Settings not found</h2><p class="d">The site settings could not be loaded. Check your connection and reload.</p></section>';$('status').textContent='';return}
+ CFG=structuredClone(PUB);render();dirty();
+ try{const d=localStorage.getItem(KEY);if(d){OLD=JSON.parse(d);if(JSON.stringify(OLD)!==JSON.stringify(PUB)&&OLD.brand)$('main').insertAdjacentHTML('afterbegin','<div class="old"><span>You have changes saved in this browser from the old admin that were never published.</span><button class="btn" type="button" id="oldLoad">Load them</button><button class="btn" type="button" id="oldDrop">Discard them</button></div>');else localStorage.removeItem(KEY)}}catch(e){}
+})();
 }
 </script>
 </body>

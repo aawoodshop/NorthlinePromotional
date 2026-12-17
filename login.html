@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin sign in</title>
+<meta name="claude:search" content="Sign-in page for the admin area of a lanyard supplier website. The owner enters a username and password to reach the site settings and the chat inbox. A dark page with printed lanyard straps beside a white sign-in card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--p:#1240e0;--night:#0b1020;--red:#e4002b;--card:light-dark(#fff,#121730);--ink:light-dark(#0b0b0f,#eef0f8);--mut:light-dark(#5a6072,#a3a9bd);--line:light-dark(#dfe2ea,#2a3050);--bg:light-dark(#f5f6fa,#0a0d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow-x:clip}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art{position:relative;overflow:hidden;color:#fff;padding:40px max(5vw,24px);display:flex;flex-direction:column;justify-content:space-between}
+.art svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.brand{position:relative;display:flex;gap:10px;align-items:center;font:700 20px "Space Grotesk",sans-serif;color:#fff;text-decoration:none}
+.art p{position:relative;max-width:30ch;font:600 clamp(24px,3vw,34px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.side{background:var(--bg);display:grid;place-items:center;padding:32px max(5vw,16px)}
+.card{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;box-shadow:0 20px 50px #0b10201f}
+h1{font:700 30px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 24px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+input{font:16px Inter,sans-serif;width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:16px}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+.pw{position:relative}
+.pw button{position:absolute;right:6px;top:6px;height:36px;padding:0 10px;border:0;background:none;color:var(--mut);font:600 13px Inter,sans-serif;cursor:pointer}
+.go{width:100%;font:600 16px Inter,sans-serif;min-height:48px;border:0;border-radius:8px;background:var(--p);color:#fff;cursor:pointer;margin-top:4px}
+.go:hover{filter:brightness(1.1)}
+.go:disabled{opacity:.7;cursor:wait}
+.msg{border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 16px}
+.msg.err{background:#fde8eb;color:#8a0018}
+.msg.ok{background:#e7f7ee;color:#0b5a2c}
+.back{display:block;text-align:center;margin-top:18px;color:var(--mut);font-size:14px}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:180px 1fr}.art{padding:20px}.art p{display:none}}
+</style>
+</head>
+<body>
+<div class="art" aria-hidden="true">
+ <svg class="bg" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" id="straps"></svg>
+ <a class="brand" href="/"><svg width="30" height="22" viewBox="0 0 30 22"><path d="M3 2 L15 18 L27 2" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linejoin="round"/><circle cx="15" cy="18" r="3.5" fill="#e4002b"/></svg>OrlandoLanyards</a>
+ <p>Prices, products and customer chats, all in one place.</p>
+</div>
+<main class="side">
+ <form class="card" id="f" autocomplete="on">
+  <h1>Admin sign in</h1>
+  <p class="sub">Sign in to manage the site and answer chats.</p>
+  <div id="msg"></div>
+  <label for="u">Username</label>
+  <input id="u" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false">
+  <label for="pw">Password</label>
+  <div class="pw"><input id="pw" name="password" type="password" autocomplete="current-password" required><button type="button" id="show" aria-label="Show password">Show</button></div>
+  <button class="go" id="go" type="submit">Sign in</button>
+  <a class="back" href="/">← Back to the website</a>
+ </form>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const nextUrl=(()=>{const n=q.get('next')||'/admin.html';return /^\/(?!\/)[\w\-./]*$/.test(n)?n:'/admin.html'})();
+const say=(t,ok)=>{$('msg').innerHTML='';if(!t)return;const d=document.createElement('p');d.className='msg '+(ok?'ok':'err');d.textContent=t;$('msg').append(d)};
+if(q.get('out'))say('You signed out.',true);
+$('show').onclick=()=>{const p=$('pw');const s=p.type==='password';p.type=s?'text':'password';$('show').textContent=s?'Hide':'Show';$('show').setAttribute('aria-label',s?'Hide password':'Show password')};
+$('f').addEventListener('submit',async e=>{e.preventDefault();say('');$('go').disabled=true;$('go').textContent='Signing in…';
+ try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('u').value,password:$('pw').value})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){location.replace(nextUrl);return}
+  say(d.error||'Could not sign in. Please try again.');$('pw').value='';$('pw').focus()}
+ catch(err){say('Could not reach the server. Check your connection and try again.')}
+ $('go').disabled=false;$('go').textContent='Sign in'});
+const rows=[['#1f4fd1','MADE IN USA'],['#e4002b','ORLANDOLANYARDS'],['#f7f7f5','ADMIN'],['#1f6b3a','RUSH 3 DAYS'],['#ef7d00','BLIND SHIP'],['#5b2a86','ORLANDOLANYARDS'],['#1f4fd1','MADE IN USA']];
+$('straps').innerHTML=rows.map((r,i)=>{const y=60+i*90,dark=r[0]==='#f7f7f5';return `<g transform="rotate(${i%2?-14:-24} 320 ${y})" opacity=".9"><rect x="-300" y="${y-24}" width="1300" height="48" fill="${r[0]}"/><text x="-280" y="${y+8}" fill="${dark?'#0b1020':'#fff'}" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">${(r[1]+'   ·   ').repeat(9)}</text></g>`}).join('')+'<rect width="640" height="640" fill="#0b1020" opacity=".55"/>';
+$('u').focus();
+}
+</script>
+</body>
+</html>

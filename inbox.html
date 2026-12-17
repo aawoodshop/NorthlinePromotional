@@ -68,6 +68,7 @@ textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--p);o
  <button class="tb" type="button" id="alerts">Turn on alerts</button>
  <a class="tb" href="admin.html">Admin</a>
  <a class="tb" href="index.html">View site</a>
+ <a class="tb" href="/api/logout">Log out</a>
 </div>
 <div class="err" id="err" hidden></div>
 <div class="app" id="app">
@@ -87,7 +88,7 @@ const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<60)return'now';if(s<360
 const tm=d=>new Date(d).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const money=v=>typeof v==='number'?v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2}):v;
 
-async function api(q,body){const r=await fetch('api/inbox'+(q||''),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('Error '+r.status));$('err').hidden=true;return d}
+async function api(q,body){const r=await fetch('api/inbox'+(q||''),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});const d=await r.json().catch(()=>({}));if(r.status===401){location.href='/login.html?next=/inbox.html';throw new Error('login required')}if(!r.ok)throw new Error(d.error||('Error '+r.status));$('err').hidden=true;return d}
 function fail(e){$('err').hidden=false;$('err').textContent=/SUPABASE_SECRET_KEY/.test(e.message)?'The inbox is not connected yet: add SUPABASE_SECRET_KEY in Vercel > Settings > Environment Variables and redeploy.':'Could not reach the inbox: '+e.message}
 
 async function loadList(){try{const d=await api('?status='+status);convs=d.conversations||[];drawList();

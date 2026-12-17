@@ -4,26 +4,20 @@ Prototype supplier website for a US lanyard manufacturer selling to promotional 
 
 - `index.html`: the site, with a live lanyard configurator, quantity pricing, best sellers and company sections.
 - `admin.html`: admin dashboard to edit the company name, colors, texts, prices, materials, widths, attachments, volume discounts, color swatches, best sellers and contact details.
-- `config.json`: all the site's settings. The site reads it on load.
+- `config.json`: fallback copy of the settings (the live settings are in Supabase).
+- `login.html`, `api/login.js`, `api/logout.js`, `lib/session.js`: the admin sign-in.
+- `api/config.js`: saves the admin's settings to Supabase.
 
 ## Editing the site
 
-1. Open `admin.html` and change what you need. Edits are saved in your browser as a draft, and `index.html` shows that draft to you only.
-2. Click **Download config.json** (or **Copy settings**).
-3. Replace `config.json` in this repository with the new file and commit. The live site updates.
+1. Go to `/login.html` (or **Admin login** in the site footer) and sign in.
+2. Change what you need in the admin and click **Save changes**. The site updates right away.
 
-The site must be served over HTTP (GitHub Pages or any web server); opening `index.html` straight from disk can't load `config.json`.
+Settings are stored in Supabase (`site_config` table). `config.json` is only a fallback if Supabase can't be reached.
 
 ## Admin login
 
-On Vercel, `middleware.js` asks for a username and password before showing `admin.html`. Set them in Vercel under **Project > Settings > Environment Variables**:
-
-- `ADMIN_USER`: the admin username
-- `ADMIN_PASSWORD`: the admin password
-
-Then redeploy (Deployments > ... > Redeploy). Until both are set, the admin page shows a "not set up" message. Saving changes straight to the live site (without replacing config.json on GitHub) still needs a backend such as Supabase.
-
-Company name, ASI number, contact details and prices are placeholders.
+`login.html` signs you in with `ADMIN_USER` and `ADMIN_PASSWORD` (Vercel > Settings > Environment Variables) and keeps you signed in for 7 days with a secure cookie. `middleware.js` sends anyone without that cookie from `admin.html` and `inbox.html` to the login page. Changing the password signs everyone out.
 
 ## Live chat
 
